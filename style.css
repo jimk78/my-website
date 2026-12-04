@@ -1,0 +1,229 @@
+body {
+    background-color: lightblue;
+    color: black;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0;
+}
+
+header {
+    background: lightblue;
+    padding: 10px;
+}
+
+nav {
+    background-color: darkblue;
+    padding: 8px 5px;
+    margin: 0;
+    min-height: auto;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 5px 10px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+#menuButton {
+    display: none;
+}
+
+.777jpg {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+section {
+    padding: 15px;
+}
+
+ul {
+    display: inline-block;
+    text-align: left;
+}
+
+input, textarea {
+    display: block;
+    width: 50%;
+    max-width: 75px;
+    padding: 6px;
+    margin:7px auto;
+}
+
+button {
+    background: blue;
+    color: white;
+    padding:6px 10px;
+    border: none;
+    border-radius: 7px;
+    margin: 5px;
+}
+
+.dark {
+    background: #151515;
+    color: white;
+}
+
+.dark header {
+    background: #222;
+}
+
+.dark nav {
+    background: black;
+}
+
+@media (max-width: 70px) {
+    #menuButton {
+        display: inline-block;
+    }
+
+    nav {
+        display: none;
+    }
+
+    nav.show {
+        display: block;
+    }
+
+    nav a {
+        display: block;
+        padding: 8px;
+    }
+}
+/* Menu button */
+#menuBtn {
+    background: blue;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 10px;
+    width: 35px;
+    height: 25px;
+    cursor: pointer;
+    margin: 10px;
+}
+
+/* Navigation */
+#mainNav {
+    display: none;
+    background: darkblue;
+    padding: 15px;
+}
+
+#mainNav.show {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap:4px;
+}
+
+#mainNav a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    padding: 8px;
+}
+
+/* Page design */
+section {
+    padding: 35px 15px;
+}
+
+input, textarea {
+    width: 20%;
+    max-width: 70px;
+    padding: 15px;
+    margin: 10px;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+textarea {
+    min-height: 20px;
+}
+/* Reduce whole website size */
+body {
+    zoom: 
+}
+body {
+    zoom: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    text-align: center;
+}
+
+img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+section {
+    padding: 15px;
+}
+.777.jpg {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 20px auto;
+}
+/* Website spacing adjustment */
+
+body {
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+section {
+    margin: 10px auto;
+    padding: 15px 10px;
+}
+
+h1, h2, h3 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+nav {
+    padding: 8px;
+}
+
+.hero {
+    min-height: auto;
+    padding: 20px 10px;
+}
+
+button {
+    margin: 8px;
+}
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+.profile {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 20px auto;
+}

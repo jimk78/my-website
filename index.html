@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal Website</title>
+<style>.page {
+    display: none;
+}
+.page.active {
+    display: block;
+}
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: lightblue;
+    color: black;
+    transition: 0.3s;
+}
+header {
+    padding: 20px;
+    color: darkblue;
+}
+.menu-btn {
+    padding: 12px 25px;
+    font-size: 22px;
+    cursor: pointer;
+}
+nav {
+    background: darkblue;
+    padding: 15px;
+    display: none;
+}
+nav.show {
+    display: block;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    display: inline-block;
+}
+section {
+    padding: 25px 10px;
+}
+h2 {
+    color: green;
+}
+button {
+    background: blue;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+}
+input, textarea {
+    width: 90%;
+    max-width: 400px;
+    padding: 12px;
+    margin: 10px;
+    font-size: 16px;
+}
+.message {
+    background: white;
+    color: black;
+    padding: 10px;
+    margin: 10px auto;
+    max-width: 400px;
+    overflow-wrap: anywhere;
+}
+.dark {
+    background: #171717;
+    color: white;
+}
+.dark h2 {
+    color: lightgreen;
+}
+.dark header {
+    color: white;
+}
+.dark .message {
+    background: #333;
+    color: white;
+}
+@media (min-width: 700px) {
+    nav {
+       display: block;
+    }
+    .menu-btn {
+       display: none;
+    }
+}
+</style>
+</head>
+<body>
+<img src="images/777.jpg" alt="My Photo" class="profile">
+<header>
+    <h1>Welcome to My Website!</h1>
+</header>
+<button id="menuBtn" onclick="toggleMenu()">☰</button>
+ <nav id="mainNav">
+    <a href="#" onclick="showPage('home'); return false;">Home</a>
+    <a href="#" onclick="showPage('about'); return false;">About</a>
+    <a href="#" onclick="showPage('skills'); return false;">Skills</a>
+    <a href="#" onclick="showPage('contact'); return false;">Contact</a>
+</nav>   <section id="home" class="page active">
+    <p>My name is Abdi.</p>
+</section>
+<section id="about" class="page">
+    <h2>About Me</h2>
+    <p>I am interested in technology.</p>
+</section>
+<section id="skills" class="page">
+    <h2>My Skills</h2>
+    <p>HTML, CSS, JavaScript, Python</p>
+</section>
+<section id="contact" class="page">
+    <h2>Contact Me</h2>    
+    <form id="contactForm">
+        <input type="text" id="name"
+        placeholder="Your Name" required>
+        <br>
+        <input type="email" id="email"
+        placeholder="Your Email" required>
+        <br>
+       <textarea id="message"
+placeholder="Your Message"></textarea>
+        <br>
+        <button type="submit">Send Message</button>
+    </form>
+    <h2>Saved Messages</h2>
+    <div id="savedMessages"></div>
+    <button onclick="deleteMessages()">Delete All Messages</button>
+    <button onclick="toggleDarkMode()">Dark Mode</button>
+</section>
+<script>
+function toggleMenu() {
+    document.getElementById("menu").classList.toggle("show");
+}
+function closeMenu() {
+    document.getElementById("menu").classList.remove("show");
+}
+function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+}
+function changeTitle() {
+    document.getElementById("title").textContent =
+    "Welcome! Thank you for visiting.";
+}
+const form = document.getElementById("contactForm");
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const message = document.getElementById("message").value;
+
+    const messages = JSON.parse(
+        localStorage.getItem("messages") || "[]"
+    );
+    messages.push({
+        name: name,
+        email: email,
+        message: message
+    });
+
+    localStorage.setItem("messages", JSON.stringify(messages));
+    form.reset();
+    showMessages();
+    alert("Your message has been saved!");
+});
+function showMessages() {
+    const messages = JSON.parse(
+        localStorage.getItem("messages") || "[]"
+    );
+    const area = document.getElementById("savedMessages");
+    area.innerHTML = "";
+    messages.forEach(function(item) {
+        const box = document.createElement("div");
+        box.className = "message";
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+        const email = document.createElement("p");
+        email.textContent = item.email;
+
+        const message = document.createElement("p");
+        message.textContent = item.message;
+
+        box.append(name, email, message);
+        area.appendChild(box);
+    });
+}
+
+function deleteMessages() {
+    if (confirm("Delete all saved messages?")) {
+        localStorage.removeItem("messages");
+        showMessages();
+    }
+}
+
+showMessages();
+</script>
+<script>
+function toggleMenu() {
+    document.getElementById("mainNav")
+    .classList.toggle("show");
+}
+</script><script>
+function showPage(pageName) {
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+    document.getElementById(pageName).classList.add("active");
+}
+</script>
+</body>
+</htm>
+
+
+
