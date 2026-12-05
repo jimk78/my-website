@@ -1,227 +1,354 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Personal Website</title>
-<style>.page {
-    display: none;
-}
-.page.active {
-    display: block;
-}
+
+<title>GlobalWork - Work Globally</title>
+
+<style>
 * {
-    box-sizing: border-box;
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
 }
+
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background: lightblue;
-    color: black;
-    transition: 0.3s;
+ font-family: Arial, sans-serif;
+ background: #071426;
+ color: white;
 }
+
 header {
-    padding: 20px;
-    color: darkblue;
+ background: #102b4e;
+ padding: 20px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
 }
-.menu-btn {
-    padding: 12px 25px;
-    font-size: 22px;
-    cursor: pointer;
+
+.logo {
+ font-size: 25px;
+ font-weight: bold;
+ color: #36d9a0;
 }
-nav {
-    background: darkblue;
-    padding: 15px;
-    display: none;
+
+select {
+ padding: 10px;
+ border-radius: 8px;
 }
-nav.show {
-    display: block;
+
+.hero {
+ text-align: center;
+ padding: 75px 20px;
+ background: linear-gradient(135deg,#102b4e,#064e68);
 }
-nav a {
-    color: white;
-    text-decoration: none;
-    padding: 12px;
-    display: inline-block;
+
+.hero h1 {
+ font-size: 38px;
+ margin-bottom: 20px;
 }
+
+.hero p {
+ font-size: 18px;
+ color: #c8d9ee;
+ margin-bottom: 25px;
+}
+
+.btn {
+ display: inline-block;
+ background: #13c995;
+ color: #06251d;
+ padding: 13px 25px;
+ border-radius: 8px;
+ text-decoration: none;
+ font-weight: bold;
+}
+
 section {
-    padding: 25px 10px;
+ padding: 45px 20px;
+ max-width: 1100px;
+ margin: auto;
 }
+
 h2 {
-    color: green;
+ text-align: center;
+ margin-bottom: 30px;
+ color: #36d9a0;
 }
-button {
-    background: blue;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    margin: 5px;
+
+.grid {
+ display: grid;
+ grid-template-columns:
+ repeat(auto-fit,minmax(220px,1fr));
+ gap: 20px;
 }
-input, textarea {
-    width: 90%;
-    max-width: 400px;
-    padding: 12px;
-    margin: 10px;
-    font-size: 16px;
+
+.card {
+ background: #122944;
+ padding: 25px;
+ border-radius: 12px;
+ text-align: center;
+ border: 1px solid #294765;
 }
-.message {
-    background: white;
-    color: black;
-    padding: 10px;
-    margin: 10px auto;
-    max-width: 400px;
-    overflow-wrap: anywhere;
+
+.card h3 {
+ margin: 15px 0;
+ color: #36d9a0;
 }
-.dark {
-    background: #171717;
-    color: white;
+
+.card p {
+ color: #c5d3e4;
+ line-height: 1.6;
 }
-.dark h2 {
-    color: lightgreen;
+
+.icon {
+ font-size: 40px;
 }
-.dark header {
-    color: white;
+
+.card a {
+ display: inline-block;
+ margin-top: 18px;
+ background: #13c995;
+ padding: 10px 18px;
+ color: #06251d;
+ text-decoration: none;
+ border-radius: 7px;
+ font-weight: bold;
 }
-.dark .message {
-    background: #333;
-    color: white;
+
+.about {
+ text-align: center;
+ line-height: 1.8;
+ color: #d1dceb;
 }
-@media (min-width: 700px) {
-    nav {
-       display: block;
-    }
-    .menu-btn {
-       display: none;
-    }
+
+footer {
+ text-align: center;
+ background: #102b4e;
+ padding: 30px;
+ color: #c5d3e4;
 }
+
+footer a {
+ color: #36d9a0;
+}
+
 </style>
 </head>
+
 <body>
-<img src="images/777.jpg" alt="My Photo" class="profile">
+
 <header>
-    <h1>Welcome to My Website!</h1>
+ <div class="logo">🌍 GlobalWork</div>
+
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="om">Afaan Oromo</option>
+  <option value="am">አማርኛ</option>
+ </select>
 </header>
-<button id="menuBtn" onclick="toggleMenu()">☰</button>
- <nav id="mainNav">
-    <a href="#" onclick="showPage('home'); return false;">Home</a>
-    <a href="#" onclick="showPage('about'); return false;">About</a>
-    <a href="#" onclick="showPage('skills'); return false;">Skills</a>
-    <a href="#" onclick="showPage('contact'); return false;">Contact</a>
-</nav>   <section id="home" class="page active">
-    <p>My name is Abdi.</p>
+
+<div class="hero">
+ <h1 id="title">Work Globally. Earn Digitally.</h1>
+
+ <p id="subtitle">
+ Discover opportunities, sell services
+ and connect with the world.
+ </p>
+
+ <a href="#services" class="btn" id="explore">
+ Explore Opportunities
+ </a>
+</div>
+
+<section id="services">
+
+<h2 id="servicesTitle">Our Platform</h2>
+
+<div class="grid">
+
+<div class="card">
+ <div class="icon">💼</div>
+ <h3 id="jobTitle">Online Jobs</h3>
+ <p id="jobText">
+ Discover online work opportunities
+ from around the world.
+ </p>
+ <a href="#contact" id="jobButton">Explore</a>
+</div>
+
+<div class="card">
+ <div class="icon">🛒</div>
+ <h3 id="marketTitle">Marketplace</h3>
+ <p id="marketText">
+ Buy and sell digital products
+ and services.
+ </p>
+ <a href="#contact" id="marketButton">Explore</a>
+</div>
+
+<div class="card">
+ <div class="icon">💻</div>
+ <h3 id="freeTitle">Freelancing</h3>
+ <p id="freeText">
+ Connect with clients and offer
+ your professional skills.
+ </p>
+ <a href="#contact" id="freeButton">Explore</a>
+</div>
+
+<div class="card">
+ <div class="icon">💰</div>
+ <h3 id="microTitle">Micro Jobs</h3>
+ <p id="microText">
+ Discover small digital tasks
+ and earning opportunities.
+ </p>
+ <a href="#contact" id="microButton">Explore</a>
+</div>
+
+</div>
 </section>
-<section id="about" class="page">
-    <h2>About Me</h2>
-    <p>I am interested in technology.</p>
+
+<section>
+<h2 id="skillsTitle">Professional Services</h2>
+
+<div class="grid">
+
+<div class="card">
+ <div class="icon">🌍</div>
+ <h3>GIS & Mapping</h3>
+ <p>GIS mapping, ArcGIS and site plans.</p>
+</div>
+
+<div class="card">
+ <div class="icon">⛏️</div>
+ <h3>Geology</h3>
+ <p>Geological research and technical services.</p>
+</div>
+
+<div class="card">
+ <div class="icon">📊</div>
+ <h3>Data Entry</h3>
+ <p>Excel, Word and PowerPoint services.</p>
+</div>
+
+</div>
 </section>
-<section id="skills" class="page">
-    <h2>My Skills</h2>
-    <p>HTML, CSS, JavaScript, Python</p>
+
+<section>
+<h2 id="aboutTitle">About GlobalWork</h2>
+
+<p class="about" id="aboutText">
+ GlobalWork is a digital platform concept
+ designed to connect people with jobs,
+ services and marketplace opportunities
+ around the world.
+</p>
 </section>
-<section id="contact" class="page">
-    <h2>Contact Me</h2>    
-    <form id="contactForm">
-        <input type="text" id="name"
-        placeholder="Your Name" required>
-        <br>
-        <input type="email" id="email"
-        placeholder="Your Email" required>
-        <br>
-       <textarea id="message"
-placeholder="Your Message"></textarea>
-        <br>
-        <button type="submit">Send Message</button>
-    </form>
-    <h2>Saved Messages</h2>
-    <div id="savedMessages"></div>
-    <button onclick="deleteMessages()">Delete All Messages</button>
-    <button onclick="toggleDarkMode()">Dark Mode</button>
+
+<section id="contact">
+<h2 id="contactTitle">Join GlobalWork</h2>
+
+<div class="card">
+ <p id="contactText">
+ Our platform is under development.
+ Registration, payments and job services
+ will be introduced in future updates.
+ </p>
+</div>
 </section>
+
+<footer>
+ <h3>🌍 GlobalWork</h3>
+ <p>Work Globally. Earn Digitally.</p>
+ <br>
+ <p>© 2026 GlobalWork. All rights reserved.</p>
+</footer>
+
 <script>
-function toggleMenu() {
-    document.getElementById("menu").classList.toggle("show");
+
+const translations = {
+
+en: {
+title:"Work Globally. Earn Digitally.",
+subtitle:"Discover opportunities, sell services and connect with the world.",
+explore:"Explore Opportunities",
+servicesTitle:"Our Platform",
+jobTitle:"Online Jobs",
+jobText:"Discover online work opportunities from around the world.",
+marketTitle:"Marketplace",
+marketText:"Buy and sell digital products and services.",
+freeTitle:"Freelancing",
+freeText:"Connect with clients and offer your professional skills.",
+microTitle:"Micro Jobs",
+microText:"Discover small digital tasks and earning opportunities.",
+skillsTitle:"Professional Services",
+aboutTitle:"About GlobalWork",
+aboutText:"GlobalWork is a digital platform concept designed to connect people with jobs, services and marketplace opportunities around the world.",
+contactTitle:"Join GlobalWork",
+contactText:"Our platform is under development. Registration, payments and job services will be introduced in future updates."
+},
+
+om: {
+title:"Addunyaa irratti hojjedhu. Dijitaalaan galii argadhu.",
+subtitle:"Carraawwan hojii argadhu, tajaajila gurguri, addunyaa waliin wal qunnami.",
+explore:"Carraawwan Ilaali",
+servicesTitle:"Platform Keenya",
+jobTitle:"Hojii Online",
+jobText:"Carraawwan hojii online addunyaa irraa argadhu.",
+marketTitle:"Gabaa Online",
+marketText:"Oomisha dijitaalaa fi tajaajila bitadhu, gurguri.",
+freeTitle:"Freelancing",
+freeText:"Maamiltoota waliin wal qunnami; ogummaa kee gurguri.",
+microTitle:"Hojii Xixiqqoo",
+microText:"Hojiiwwan dijitaalaa xixiqqoo fi carraawwan galii argadhu.",
+skillsTitle:"Tajaajila Ogeessotaa",
+aboutTitle:"Waa'ee GlobalWork",
+aboutText:"GlobalWork platform dijitaalaa namoota hojii, tajaajilaa fi gabaa addunyaa waliin wal qunnamsiisuuf qophaa'aa jiru dha.",
+contactTitle:"GlobalWorktti Makami",
+contactText:"Platform keenya ijaaramaa jira. Galmeen, kaffaltiin fi tajaajilli hojii gara fuulduraatti ni dabalamu."
+},
+
+am: {
+title:"በዓለም ዙሪያ ይስሩ። በዲጂታል መንገድ ያግኙ።",
+subtitle:"የሥራ እድሎችን ያግኙ፣ አገልግሎቶችን ይሽጡ።",
+explore:"እድሎችን ይመልከቱ",
+servicesTitle:"የእኛ መድረክ",
+jobTitle:"የመስመር ላይ ሥራዎች",
+jobText:"ከዓለም ዙሪያ የመስመር ላይ የሥራ እድሎችን ያግኙ።",
+marketTitle:"የንግድ ገበያ",
+marketText:"ዲጂታል ምርቶችንና አገልግሎቶችን ይግዙ እና ይሽጡ።",
+freeTitle:"ፍሪላንስ",
+freeText:"ከደንበኞች ጋር ይገናኙ።",
+microTitle:"አነስተኛ ሥራዎች",
+microText:"ትናንሽ ዲጂታል ሥራዎችን ያግኙ።",
+skillsTitle:"ሙያዊ አገልግሎቶች",
+aboutTitle:"ስለ GlobalWork",
+aboutText:"GlobalWork ሰዎችን ከሥራ፣ አገልግሎትና የንግድ እድሎች ጋር ለማገናኘት የተዘጋጀ ዲጂታል መድረክ ነው።",
+contactTitle:"GlobalWork ይቀላቀሉ",
+contactText:"መድረካችን በልማት ላይ ነው። ምዝገባ፣ ክፍያና የሥራ አገልግሎቶች በቀጣይ ይጨመራሉ።"
 }
-function closeMenu() {
-    document.getElementById("menu").classList.remove("show");
-}
-function toggleDarkMode() {
-    document.body.classList.toggle("dark");
-}
-function changeTitle() {
-    document.getElementById("title").textContent =
-    "Welcome! Thank you for visiting.";
-}
-const form = document.getElementById("contactForm");
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const message = document.getElementById("message").value;
+};
 
-    const messages = JSON.parse(
-        localStorage.getItem("messages") || "[]"
-    );
-    messages.push({
-        name: name,
-        email: email,
-        message: message
-    });
+function changeLanguage() {
 
-    localStorage.setItem("messages", JSON.stringify(messages));
-    form.reset();
-    showMessages();
-    alert("Your message has been saved!");
-});
-function showMessages() {
-    const messages = JSON.parse(
-        localStorage.getItem("messages") || "[]"
-    );
-    const area = document.getElementById("savedMessages");
-    area.innerHTML = "";
-    messages.forEach(function(item) {
-        const box = document.createElement("div");
-        box.className = "message";
-        const name = document.createElement("h3");
-        name.textContent = item.name;
-        const email = document.createElement("p");
-        email.textContent = item.email;
+const lang = document.getElementById("language").value;
+const data = translations[lang];
 
-        const message = document.createElement("p");
-        message.textContent = item.message;
-
-        box.append(name, email, message);
-        area.appendChild(box);
-    });
+for (const key in data) {
+ const element = document.getElementById(key);
+ if (element) {
+  element.innerText = data[key];
+ }
 }
 
-function deleteMessages() {
-    if (confirm("Delete all saved messages?")) {
-        localStorage.removeItem("messages");
-        showMessages();
-    }
 }
 
-showMessages();
 </script>
-<script>
-function toggleMenu() {
-    document.getElementById("mainNav")
-    .classList.toggle("show");
-}
-</script><script>
-function showPage(pageName) {
-    document.querySelectorAll(".page").forEach(page => {
-        page.classList.remove("active");
-    });
-    document.getElementById(pageName).classList.add("active");
-}
-</script>
+
 </body>
-</htm>
-
-
-
+</html>
