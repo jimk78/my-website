@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalWork Login</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #edf5ff;
+    margin: 0;
+    padding: 25px;
+}
+.container {
+    max-width: 400px;
+    margin: 60px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 3px 12px #ccc;
+}
+.logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+}
+h1 { color: #0754d5; }
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background: #0754d5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+}
+a { color: #0754d5; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<img src="images/globalwork-logo.png" class="logo" alt="GlobalWork">
+<h1>GlobalWork</h1>
+<h2>Welcome Back!</h2>
+<p>Login to your account</p><form id="loginForm">
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form><p id="message"></p>
+<p>Don't have an account?</p>
+<a href="index.html">Register Here</a>
+</div><script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const users = JSON.parse(localStorage.getItem("globalUsers") || "[]");
+
+    const user = users.find(function(item) {
+        return item.email.toLowerCase() === email.toLowerCase();
+    });
+
+    const message = document.getElementById("message");
+
+    if (!user) {
+        message.textContent = "Account not found. Please register first.";
+        return;
+    }
+
+    message.textContent = "Your account was found, but password verification is not available yet.";
+});
+</script></body>
+</html>

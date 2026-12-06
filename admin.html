@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>GlobalWork Admin</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #edf5ff;
+    margin: 0;
+    padding: 20px;
+    color: #10264e;
+}
+
+header {
+    background: #0754d5;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+button {
+    background: #0754d5;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    margin: 5px;
+}
+
+.delete {
+    background: #d62828;
+}
+
+.user {
+    background: #f1f5ff;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🌍 GlobalWork</h1>
+<h2>Admin Dashboard</h2>
+<p>Management System</p>
+</header>
+
+<div class="card">
+<h2>Dashboard Overview</h2>
+<h3>Total Registered Users:</h3>
+<h1 id="total">0</h1>
+</div>
+
+<div class="card">
+<h2>Registered Users</h2>
+<div id="users"></div>
+</div>
+
+<script>
+
+function loadUsers() {
+
+    const users = JSON.parse(
+        localStorage.getItem("globalUsers") || "[]"
+    );
+
+    document.getElementById("total")
+    .textContent = users.length;
+
+    const box = document.getElementById("users");
+
+    box.innerHTML = "";
+
+    users.forEach((user, index) => {
+
+        const item = document.createElement("div");
+
+        item.className = "user";
+
+        const details = document.createElement("p");
+        details.textContent =
+            "Name: " + user.name +
+            " | Email: " + user.email +
+            " | Phone: " + user.phone +
+            " | Country: " + user.country;
+
+        const button = document.createElement("button");
+
+        button.className = "delete";
+        button.textContent = "Delete";
+
+        button.onclick = function() {
+            if (confirm("Delete this registration?")) {
+                const updated = JSON.parse(
+                    localStorage.getItem("globalUsers") || "[]"
+                );
+
+                updated.splice(index, 1);
+
+                localStorage.setItem(
+                    "globalUsers",
+                    JSON.stringify(updated)
+                );
+
+                loadUsers();
+            }
+        };
+
+        item.appendChild(details);
+        item.appendChild(button);
+        box.appendChild(item);
+    });
+
+    if (users.length === 0) {
+        box.textContent = "No registered users yet.";
+    }
+}
+
+loadUsers();
+
+</script>
+
+</body>
+</html>

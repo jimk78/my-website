@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalWork</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #edf6ff;
+    color: #10264e;
+}
+
+header {
+    background: white;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.globe {
+    font-size: 48px;
+}
+
+.logo h1 {
+    color: #0754d5;
+    font-size: 25px;
+}
+
+.logo p {
+    font-style: italic;
+}
+
+nav {
+    background: #0754d5;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-weight: bold;
+}
+
+.hero {
+    padding: 55px 20px;
+    text-align: center;
+    background: linear-gradient(135deg,#dceeff,#91caff);
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero span {
+    color: #0754d5;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #0754d5;
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+section {
+    padding: 35px 20px;
+    text-align: center;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.card {
+    background: white;
+    padding: 25px 10px;
+    border-radius: 15px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    color: #0754d5;
+}
+
+form {
+    max-width: 450px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px #ccc;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #bbb;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+form button {
+    width: 100%;
+    margin-top: 10px;
+}
+footer {
+    background: #062653;
+    color: white;
+    text-align: center;                              padding: 25px;
+} .logo-image {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    margin-right: 15px;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="images/globalwork-logo.png"
+     alt="GlobalWork Logo"
+     class="logo-image">
+        <div>
+            <h1>GlobalWork</h1>
+            <p>Work • Learn • Grow</p>
+        </div>
+    </div>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#register">Register</a>
+</nav>
+
+<div class="hero" id="home">
+    <h2>Welcome to <span>GlobalWork!</span></h2>
+    <h3>Your Gateway to Opportunities</h3>
+    <br>
+    <p>Register, access resources, and grow your skills with GlobalWork.</p>
+    <button onclick="document.getElementById('register').scrollIntoView()">
+        Register Now
+    </button>
+</div>
+
+<section id="services">
+    <h2>Our Services</h2>
+
+    <div class="services">
+        <div class="card">
+            <h3>💻</h3>
+            <h3>Online Learning</h3>
+            <p>Learn new skills.</p>
+        </div>
+
+        <div class="card">
+            <h3>💼</h3>
+            <h3>Job Opportunities</h3>
+            <p>Explore opportunities.</p>
+        </div>
+
+        <div class="card">
+            <h3>📈</h3>
+            <h3>Skill Development</h3>
+            <p>Improve your abilities.</p>
+        </div>
+
+        <div class="card">
+            <h3>🌍</h3>
+            <h3>Global Network</h3>
+            <p>Connect with people.</p>
+        </div>
+    </div>
+</section>
+
+<section id="register">
+    <h2>Create Your Account</h2>
+    <br>
+
+    <form id="registrationForm">
+
+        <input type="text" id="name"
+        placeholder="Full Name" required>
+
+        <input type="email" id="email"
+        placeholder="Email Address" required>
+
+        <input type="tel" id="phone"
+        placeholder="Phone Number" required>
+
+        <select id="country" required>
+            <option value="">Select Country</option>
+            <option>Ethiopia</option>
+            <option>Kenya</option>
+            <option>Uganda</option>
+            <option>Other</option>
+        </select>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p id="result"></p>
+</section>
+
+<footer>
+    <h2>🌍 GlobalWork 🌍</h2>
+    <p>Together for a Better Future</p>
+    <p>© 2026 GlobalWork</p>
+</footer>
+
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const user = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        country: document.getElementById("country").value
+    };
+
+    const users = JSON.parse(
+        localStorage.getItem("globalUsers") || "[]"
+    );
+
+    users.push(user);
+
+    localStorage.setItem(
+        "globalUsers",
+        JSON.stringify(users)
+    );
+
+    document.getElementById("result").textContent =
+        "Registration successful!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
