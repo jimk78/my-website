@@ -3,278 +3,355 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlobalWork</title>
+
+<title>GlobalWork - Work Globally</title>
 
 <style>
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+ box-sizing: border-box;
+ margin: 0;
+ padding: 0;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #edf6ff;
-    color: #10264e;
+ font-family: Arial, sans-serif;
+ background: #071426;
+ color: white;
 }
 
 header {
-    background: white;
-    padding: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+ background: #102b4e;
+ padding: 20px;
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ flex-wrap: wrap;
 }
 
 .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+ font-size: 25px;
+ font-weight: bold;
+ color: #36d9a0;
 }
 
-.globe {
-    font-size: 48px;
-}
-
-.logo h1 {
-    color: #0754d5;
-    font-size: 25px;
-}
-
-.logo p {
-    font-style: italic;
-}
-
-nav {
-    background: #0754d5;
-    padding: 15px;
-    text-align: center;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 10px;
-    font-weight: bold;
+select {
+ padding: 10px;
+ border-radius: 8px;
 }
 
 .hero {
-    padding: 55px 20px;
-    text-align: center;
-    background: linear-gradient(135deg,#dceeff,#91caff);
+ text-align: center;
+ padding: 75px 20px;
+ background: linear-gradient(135deg,#102b4e,#064e68);
 }
 
-.hero h2 {
-    font-size: 38px;
-    margin-bottom: 15px;
-}
-
-.hero span {
-    color: #0754d5;
+.hero h1 {
+ font-size: 38px;
+ margin-bottom: 20px;
 }
 
 .hero p {
-    font-size: 18px;
-    margin-bottom: 25px;
+ font-size: 18px;
+ color: #c8d9ee;
+ margin-bottom: 25px;
 }
 
-button {
-    background: #0754d5;
-    color: white;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 9px;
-    font-size: 16px;
-    cursor: pointer;
+.btn {
+ display: inline-block;
+ background: #13c995;
+ color: #06251d;
+ padding: 13px 25px;
+ border-radius: 8px;
+ text-decoration: none;
+ font-weight: bold;
 }
 
 section {
-    padding: 35px 20px;
-    text-align: center;
+ padding: 45px 20px;
+ max-width: 1100px;
+ margin: auto;
 }
 
-.services {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
+h2 {
+ text-align: center;
+ margin-bottom: 30px;
+ color: #36d9a0;
+}
+
+.grid {
+ display: grid;
+ grid-template-columns:
+ repeat(auto-fit,minmax(220px,1fr));
+ gap: 20px;
 }
 
 .card {
-    background: white;
-    padding: 25px 10px;
-    border-radius: 15px;
-    box-shadow: 0 3px 10px #ccc;
+ background: #122944;
+ padding: 25px;
+ border-radius: 12px;
+ text-align: center;
+ border: 1px solid #294765;
 }
 
 .card h3 {
-    margin-bottom: 10px;
-    color: #0754d5;
+ margin: 15px 0;
+ color: #36d9a0;
 }
 
-form {
-    max-width: 450px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 15px;
-    box-shadow: 0 3px 12px #ccc;
+.card p {
+ color: #c5d3e4;
+ line-height: 1.6;
 }
 
-input, select {
-    width: 100%;
-    padding: 13px;
-    margin: 10px 0;
-    border: 1px solid #bbb;
-    border-radius: 7px;
-    font-size: 16px;
+.icon {
+ font-size: 40px;
 }
 
-form button {
-    width: 100%;
-    margin-top: 10px;
+.card a {
+ display: inline-block;
+ margin-top: 18px;
+ background: #13c995;
+ padding: 10px 18px;
+ color: #06251d;
+ text-decoration: none;
+ border-radius: 7px;
+ font-weight: bold;
 }
+
+.about {
+ text-align: center;
+ line-height: 1.8;
+ color: #d1dceb;
+}
+
 footer {
-    background: #062653;
-    color: white;
-    text-align: center;                              padding: 25px;
-} .logo-image {
-    width: 110px;
-    height: 110px;
-    object-fit: contain;
-    margin-right: 15px;
-    display: block;
+ text-align: center;
+ background: #102b4e;
+ padding: 30px;
+ color: #c5d3e4;
 }
+
+footer a {
+ color: #36d9a0;
+}
+
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">
-        <img src="images/globalwork-logo.png"
-     alt="GlobalWork Logo"
-     class="logo-image">
-        <div>
-            <h1>GlobalWork</h1>
-            <p>Work • Learn • Grow</p>
-        </div>
-    </div>
+ <div class="logo">🌍 GlobalWork</div>
+
+ <select id="language" onchange="changeLanguage()">
+  <option value="en">English</option>
+  <option value="om">Afaan Oromo</option>
+  <option value="am">አማርኛ</option>
+ </select>
 </header>
 
-<nav>
-    <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#register">Register</a>
-</nav>
+<div class="hero">
+ <h1 id="title">Work Globally. Earn Digitally.</h1>
 
-<div class="hero" id="home">
-    <h2>Welcome to <span>GlobalWork!</span></h2>
-    <h3>Your Gateway to Opportunities</h3>
-    <br>
-    <p>Register, access resources, and grow your skills with GlobalWork.</p>
-    <button onclick="document.getElementById('register').scrollIntoView()">
-        Register Now
-    </button>
+ <p id="subtitle">
+ Discover opportunities, sell services
+ and connect with the world.
+ </p>
+
+ <a href="#services" class="btn" id="explore">
+ Explore Opportunities
+ </a>
 </div>
 
 <section id="services">
-    <h2>Our Services</h2>
 
-    <div class="services">
-        <div class="card">
-            <h3>💻</h3>
-            <h3>Online Learning</h3>
-            <p>Learn new skills.</p>
-        </div>
+<h2 id="servicesTitle">Our Platform</h2>
 
-        <div class="card">
-            <h3>💼</h3>
-            <h3>Job Opportunities</h3>
-            <p>Explore opportunities.</p>
-        </div>
+<div class="grid">
 
-        <div class="card">
-            <h3>📈</h3>
-            <h3>Skill Development</h3>
-            <p>Improve your abilities.</p>
-        </div>
+<div class="card">
+ <div class="icon">💼</div>
+ <h3 id="jobTitle">Online Jobs</h3>
+ <p id="jobText">
+ Discover online work opportunities
+ from around the world.
+ </p>
+ <a href="#contact" id="jobButton">Explore</a>
+</div>
 
-        <div class="card">
-            <h3>🌍</h3>
-            <h3>Global Network</h3>
-            <p>Connect with people.</p>
-        </div>
-    </div>
+<div class="card">
+ <div class="icon">🛒</div>
+ <h3 id="marketTitle">Marketplace</h3>
+ <p id="marketText">
+ Buy and sell digital products
+ and services.
+ </p>
+ <a href="#contact" id="marketButton">Explore</a>
+</div>
+
+<div class="card">
+ <div class="icon">💻</div>
+ <h3 id="freeTitle">Freelancing</h3>
+ <p id="freeText">
+ Connect with clients and offer
+ your professional skills.
+ </p>
+ <a href="#contact" id="freeButton">Explore</a>
+</div>
+
+<div class="card">
+ <div class="icon">💰</div>
+ <h3 id="microTitle">Micro Jobs</h3>
+ <p id="microText">
+ Discover small digital tasks
+ and earning opportunities.
+ </p>
+ <a href="#contact" id="microButton">Explore</a>
+</div>
+
+</div>
 </section>
 
-<section id="register">
-    <h2>Create Your Account</h2>
-    <br>
+<section>
+<h2 id="skillsTitle">Professional Services</h2>
 
-    <form id="registrationForm">
+<div class="grid">
 
-        <input type="text" id="name"
-        placeholder="Full Name" required>
+<div class="card">
+ <div class="icon">🌍</div>
+ <h3>GIS & Mapping</h3>
+ <p>GIS mapping, ArcGIS and site plans.</p>
+</div>
 
-        <input type="email" id="email"
-        placeholder="Email Address" required>
-<input type="password"
-id="password"
-placeholder="Create Password"
-required minlength="8">
-        <input type="tel" id="phone"
-        placeholder="Phone Number" required>
-        <select id="country" required>
-            <option value="">Select Country</option>
-            <option>Ethiopia</option>
-            <option>Kenya</option>
-            <option>Uganda</option>
-            <option>Other</option>
-        </select>
+<div class="card">
+ <div class="icon">⛏️</div>
+ <h3>Geology</h3>
+ <p>Geological research and technical services.</p>
+</div>
 
-        <button type="submit">Create Account</button>
+<div class="card">
+ <div class="icon">📊</div>
+ <h3>Data Entry</h3>
+ <p>Excel, Word and PowerPoint services.</p>
+</div>
 
-    </form>
+</div>
+</section>
 
-    <p id="result"></p>
+<section>
+<h2 id="aboutTitle">About GlobalWork</h2>
+
+<p class="about" id="aboutText">
+ GlobalWork is a digital platform concept
+ designed to connect people with jobs,
+ services and marketplace opportunities
+ around the world.
+</p>
+</section>
+
+<section id="contact">
+<h2 id="contactTitle">Join GlobalWork</h2>
+
+<div class="card">
+ <p id="contactText">
+ Our platform is under development.
+ Registration, payments and job services
+ will be introduced in future updates.
+ </p>
+</div>
 </section>
 
 <footer>
-    <h2>🌍 GlobalWork 🌍</h2>
-    <p>Together for a Better Future</p>
-    <p>© 2026 GlobalWork</p>
+ <h3>🌍 GlobalWork</h3>
+ <p>Work Globally. Earn Digitally.</p>
+ <br>
+ <p>© 2026 GlobalWork. All rights reserved.</p>
 </footer>
 
 <script>
-document.getElementById("registrationForm")
-.addEventListener("submit", function(e) 
-    e.preventDefault();
 
-    const user = {
-        name: document.getElementById("name").value,
-        email: document.getElementById("email").value,
-        phone: document.getElementById("phone").value,
-        country: document.getElementById("country").value
-    };
+const translations = {
 
-    const users = JSON.parse(
-        localStorage.getItem("globalUsers") || "[]"
-    );
+en: {
+title:"Work Globally. Earn Digitally.",
+subtitle:"Discover opportunities, sell services and connect with the world.",
+explore:"Explore Opportunities",
+servicesTitle:"Our Platform",
+jobTitle:"Online Jobs",
+jobText:"Discover online work opportunities from around the world.",
+marketTitle:"Marketplace",
+marketText:"Buy and sell digital products and services.",
+freeTitle:"Freelancing",
+freeText:"Connect with clients and offer your professional skills.",
+microTitle:"Micro Jobs",
+microText:"Discover small digital tasks and earning opportunities.",
+skillsTitle:"Professional Services",
+aboutTitle:"About GlobalWork",
+aboutText:"GlobalWork is a digital platform concept designed to connect people with jobs, services and marketplace opportunities around the world.",
+contactTitle:"Join GlobalWork",
+contactText:"Our platform is under development. Registration, payments and job services will be introduced in future updates."
+},
 
-    users.push(user);
+om: {
+title:"Addunyaa irratti hojjedhu. Dijitaalaan galii argadhu.",
+subtitle:"Carraawwan hojii argadhu, tajaajila gurguri, addunyaa waliin wal qunnami.",
+explore:"Carraawwan Ilaali",
+servicesTitle:"Platform Keenya",
+jobTitle:"Hojii Online",
+jobText:"Carraawwan hojii online addunyaa irraa argadhu.",
+marketTitle:"Gabaa Online",
+marketText:"Oomisha dijitaalaa fi tajaajila bitadhu, gurguri.",
+freeTitle:"Freelancing",
+freeText:"Maamiltoota waliin wal qunnami; ogummaa kee gurguri.",
+microTitle:"Hojii Xixiqqoo",
+microText:"Hojiiwwan dijitaalaa xixiqqoo fi carraawwan galii argadhu.",
+skillsTitle:"Tajaajila Ogeessotaa",
+aboutTitle:"Waa'ee GlobalWork",
+aboutText:"GlobalWork platform dijitaalaa namoota hojii, tajaajilaa fi gabaa addunyaa waliin wal qunnamsiisuuf qophaa'aa jiru dha.",
+contactTitle:"GlobalWorktti Makami",
+contactText:"Platform keenya ijaaramaa jira. Galmeen, kaffaltiin fi tajaajilli hojii gara fuulduraatti ni dabalamu."
+},
 
-    localStorage.setItem(
-        "globalUsers",
-        JSON.stringify(users)
-    );
+am: {
+title:"በዓለም ዙሪያ ይስሩ። በዲጂታል መንገድ ያግኙ።",
+subtitle:"የሥራ እድሎችን ያግኙ፣ አገልግሎቶችን ይሽጡ።",
+explore:"እድሎችን ይመልከቱ",
+servicesTitle:"የእኛ መድረክ",
+jobTitle:"የመስመር ላይ ሥራዎች",
+jobText:"ከዓለም ዙሪያ የመስመር ላይ የሥራ እድሎችን ያግኙ።",
+marketTitle:"የንግድ ገበያ",
+marketText:"ዲጂታል ምርቶችንና አገልግሎቶችን ይግዙ እና ይሽጡ።",
+freeTitle:"ፍሪላንስ",
+freeText:"ከደንበኞች ጋር ይገናኙ።",
+microTitle:"አነስተኛ ሥራዎች",
+microText:"ትናንሽ ዲጂታል ሥራዎችን ያግኙ።",
+skillsTitle:"ሙያዊ አገልግሎቶች",
+aboutTitle:"ስለ GlobalWork",
+aboutText:"GlobalWork ሰዎችን ከሥራ፣ አገልግሎትና የንግድ እድሎች ጋር ለማገናኘት የተዘጋጀ ዲጂታል መድረክ ነው።",
+contactTitle:"GlobalWork ይቀላቀሉ",
+contactText:"መድረካችን በልማት ላይ ነው። ምዝገባ፣ ክፍያና የሥራ አገልግሎቶች በቀጣይ ይጨመራሉ።"
+}
 
-    document.getElementById("result").textContent =
-        "Registration successful!";
+};
 
-    this.reset();
-});
+function changeLanguage() {
+
+const lang = document.getElementById("language").value;
+const data = translations[lang];
+
+for (const key in data) {
+ const element = document.getElementById(key);
+ if (element) {
+  element.innerText = data[key];
+ }
+}
+
+}
+
 </script>
 
+<a href="register.html" style="display:inline-block; background:#00c853; color:white; padding:12px 25px; border-radius:8px; text-decoration:none; font-weight:bold;">
+Register Now
+</a>
 </body>
 </html>

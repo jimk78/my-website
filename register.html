@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Join GlobalWork</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #071b2b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.container {
+    max-width: 400px;
+    margin: 40px auto;
+    background: #102e45;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border-radius: 7px;
+    border: none;
+    box-sizing: border-box;
+}
+
+button {
+    background: #087cff;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🌍 GlobalWork</h1>
+<h2>Create Your Account</h2>
+
+<form onsubmit="register(event)">
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="password" placeholder="Create Password" required>
+
+<select required>
+<option value="">Select Your Country</option>
+<option>Ethiopia</option>
+<option>Kenya</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Other</option>
+</select>
+
+<select required>
+<option value="">Choose Your Skills</option>
+<option>GIS & Mapping</option>
+<option>Geology</option>
+<option>Data Entry</option>
+<option>Graphic Design</option>
+<option>Programming</option>
+<option>Other</option>
+</select>
+
+<button type="submit">Create Account</button>
+
+</form>
+
+<p>Already have an account? Login</p>
+
+</div>
+
+<script>
+function register(event) {
+    event.preventDefault();
+    alert("Registration system is under development. Please check back soon!");
+}
+</script>
+
+</body>
+</html>
