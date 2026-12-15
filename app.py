@@ -1569,6 +1569,9 @@ def create_service():
 
 @app.route("/payments")
 def payments():
+    user = current_user()
+    token = csrf() if user else ""
+
     return render_template_string("""
     <!DOCTYPE html>
     <html lang="en">
@@ -1578,44 +1581,149 @@ def payments():
       <title>GlobalWork | Payment Methods</title>
     </head>
     <body>
-      <h1>💳 GlobalWork Payment Methods</h1>
-      <p>Choose a convenient payment method for your GlobalWork services.</p>
+      <main>
+        <h1>🌍 GlobalWork Payment Methods</h1>
+        <p>Explore local and international payment options.</p>
 
-      <h2>🇪🇹 Ethiopia Payments</h2>
-      <div class="payment-card">
-        <h3>Chapa</h3>
-        <p>Secure local payment option. Availability depends on merchant account approval.</p>
-        <span>Coming Soon</span>
-      </div>
-      <div class="payment-card">
-        <h3>Telebirr</h3>
-        <p>Mobile money payment option for customers in Ethiopia.</p>
-        <span>Coming Soon</span>
-      </div>
+        <h2>🇪🇹 Ethiopia</h2>
+        <p>Chapa, Telebirr and CBE Birr — planned integrations.</p>
 
-      <h2>🌍 International Payments</h2>
-      <div class="payment-card">
-        <h3>International Cards</h3>
-        <p>Visa and Mastercard payments, subject to supported payment gateway availability.</p>
-        <span>Coming Soon</span>
-      </div>
-      <div class="payment-card">
-        <h3>PayPal</h3>
-        <p>International online payment option, subject to account and country availability.</p>
-        <span>Coming Soon</span>
-      </div>
+        <h2>🌍 International and Africa</h2>
+        <p>Visa, Mastercard, PayPal and M-Pesa — planned integrations.</p>
 
-      <p><strong>Note:</strong> Payments are not active yet. Do not send money to anyone claiming to represent GlobalWork.</p>
+        <hr>
+        <h2>🧪 Sandbox Payment Test</h2>
+        <p><strong>Test mode only.</strong> No real money will be charged or transferred.</p>
 
-      <p>
-        <a href="/">Home</a> |
-        <a href="/jobs">Online Jobs</a> |
-        <a href="/marketplace">Marketplace</a> |
-        <a href="/micro-jobs">Micro Jobs</a>
-      </p>
+        {% if user %}
+        <form method="POST" action="/payments/sandbox">
+          <input type="hidden" name="csrf" value="{{ csrf_token }}">
+
+          <label>Payment Method</label><br>
+          <select name="provider" required>
+            <option value="">Choose a test method</option>
+            <option value="Chapa Sandbox">Chapa (Sandbox)</option>
+            <option value="Telebirr Sandbox">Telebirr (Sandbox)</option>
+            <option value="CBE Birr Sandbox">CBE Birr (Sandbox)</option>
+            <option value="M-Pesa Sandbox">M-Pesa (Sandbox)</option>
+            <option value="Visa Mastercard Sandbox">Visa / Mastercard (Sandbox)</option>
+            <option value="PayPal Sandbox">PayPal (Sandbox)</option>
+          </select><br><br>
+
+          <label>Purpose</label><br>
+          <select name="purpose" required>
+            <option value="service_purchase">Service purchase</option>
+            <option value="marketplace_purchase">Marketplace purchase</option>
+            <option value="micro_job">Micro job</option>
+            <option value="other">Other</option>
+          </select><br><br>
+
+          <label>Amount</label><br>
+          <input type="number" name="amount" min="0.01"
+                 max="10000000" step="0.01" required><br><br>
+
+          <label>Currency</label><br>
+          <select name="currency" required>
+            <option value="ETB">ETB</option>
+            <option value="USD">USD</option>
+          </select><br><br>
+
+          <button type="submit">Create Sandbox Payment Request</button>
+        </form>
+        {% else %}
+        <p><a href="/login">Log in</a> to create a sandbox payment request.</p>
+        {% endif %}
+
+        <p><a href="/my-payments">View My Payment History</a></p>
+        <p><a href="/">Home</a> | <a href="/jobs">Jobs</a></p>
+      </main>
     </body>
     </html>
-    """)
+    """, user=user, csrf_token=token)
+
+
+@app.route("/payments/sandbox", methods=["POST"])
+@login_required
+def create_sandbox_payment():
+    if not valid_csrf():
+        return "Invalid form token. Please go back and try again.", 400
+
+    providers = {
+        "Chapa Sandbox",
+        "Telebirr Sandbox",
+        "CBE Birr Sandbox",
+        "M-Pesa Sandbox",
+        "Visa Mastercard Sandbox",
+        "PayPal Sandbox",
+    }
+    purposes = {
+        "service_purchase",
+        "marketplace_purchase",
+        "micro_job",
+        "other",
+    }
+
+    provider = request.form.get("provider", "")
+    purpose = request.form.get("purpose", "")
+    currency = request.form.get("currency", "")
+
+    try:
+        amount = float(request.form.get("amount", ""))
+    except (TypeError, ValueError):
+        return "Please enter a valid amount.", 400
+
+    if provider not in providers:
+        return "Please select a valid sandbox payment method.", 400
+
+    if purpose not in purposes:
+        return "Please select a valid payment purpose.", 400
+
+    if currency not in {"ETB", "USD"}:
+        return "Please select a valid currency.", 400
+
+    if amount != amount or amount in (float("inf"), float("-inf")):
+        return "Please enter a valid amount.", 400
+
+    if amount <= 0 or amount > 10000000:
+        return "Amount must be greater than zero and within the allowed limit.", 400
+
+    user = current_user()
+    checkout_reference = "GW-SBX-" + secrets.token_urlsafe(18)
+
+    con = database()
+    try:
+        con.execute("""
+            INSERT INTO payments
+            (user_id, purpose, reference_id, provider, amount,
+             currency, status, checkout_reference)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            user["id"], purpose, None, provider, amount,
+            currency, "pending", checkout_reference
+        ))
+        con.commit()
+    finally:
+        con.close()
+
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Sandbox Request Created</title>
+    </head>
+    <body>
+      <h1>Sandbox Request Created</h1>
+      <p>Your test payment request has been saved successfully.</p>
+      <p><strong>Reference:</strong> {{ reference }}</p>
+      <p><strong>Status:</strong> Pending</p>
+      <p><strong>Important:</strong> This is only a test. No money was charged or transferred.</p>
+      <p><a href="/my-payments">View Payment History</a></p>
+      <p><a href="/payments">Back to Payment Methods</a></p>
+    </body>
+    </html>
+    """, reference=checkout_reference)
 
 
 @app.route("/logout")
