@@ -378,6 +378,10 @@ def home():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlobalWork | Work Globally. Earn Digitally.</title>
+<meta name="description" content="GlobalWork is an online platform connecting people with job opportunities, digital work, freelance services, and skill-based opportunities around the world.">
+
+<meta name="keywords" content="GlobalWork, online jobs, digital work, freelance jobs, job opportunities, remote work">
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f7fa;color:#172b4d;line-height:1.6}
