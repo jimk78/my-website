@@ -289,6 +289,103 @@ def setup():
     ON payments(status)
     """)
 
+
+    # GlobalWork revenue system. Existing tables and records are preserved.
+    con.execute("""
+    CREATE TABLE IF NOT EXISTS revenue_entries (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        source_type TEXT NOT NULL,
+        reference_id INTEGER,
+        payment_reference TEXT UNIQUE,
+        user_id INTEGER,
+        gross_amount REAL NOT NULL DEFAULT 0,
+        commission_rate REAL NOT NULL DEFAULT 0,
+        revenue_amount REAL NOT NULL DEFAULT 0,
+        currency TEXT NOT NULL DEFAULT 'ETB',
+        status TEXT NOT NULL DEFAULT 'pending'
+            CHECK(status IN ('pending', 'earned', 'refunded')),
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    con.execute("""
+    CREATE TABLE IF NOT EXISTS premium_subscriptions (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        user_id INTEGER NOT NULL,
+        plan_name TEXT NOT NULL,
+        amount REAL NOT NULL DEFAULT 0,
+        currency TEXT NOT NULL DEFAULT 'ETB',
+        status TEXT NOT NULL DEFAULT 'pending',
+        payment_reference TEXT UNIQUE,
+        starts_at TIMESTAMP,
+        ends_at TIMESTAMP,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    con.execute("""
+    CREATE TABLE IF NOT EXISTS revenue_settings (
+        setting_key TEXT PRIMARY KEY,
+        setting_value TEXT NOT NULL,
+        currency TEXT NOT NULL DEFAULT 'ETB',
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    )
+    """)
+
+    con.execute("""
+    CREATE INDEX IF NOT EXISTS idx_revenue_status
+    ON revenue_entries(status)
+    """)
+
+    con.execute("""
+    CREATE INDEX IF NOT EXISTS idx_revenue_source
+    ON revenue_entries(source_type)
+    """)
+
+    con.execute("""
+    CREATE INDEX IF NOT EXISTS idx_subscriptions_user
+    ON premium_subscriptions(user_id)
+    """)
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS job_posting_requests (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            user_id INTEGER NOT NULL,
+            title TEXT NOT NULL,
+            company TEXT NOT NULL,
+            location TEXT NOT NULL,
+            salary TEXT DEFAULT '',
+            description TEXT NOT NULL,
+            amount REAL NOT NULL,
+            currency TEXT NOT NULL,
+            provider TEXT NOT NULL,
+            payment_reference TEXT UNIQUE,
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    con.execute("""
+        CREATE INDEX IF NOT EXISTS idx_job_posting_user
+        ON job_posting_requests(user_id)
+    """)
+    # Default revenue prices. Existing admin settings are never overwritten.
+    default_revenue_settings = [
+        ("commission_rate", "10", "ETB"),
+        ("job_posting_etb", "500", "ETB"),
+        ("job_posting_usd", "5", "USD"),
+        ("premium_monthly_etb", "300", "ETB"),
+        ("premium_monthly_usd", "3", "USD"),
+        ("premium_yearly_etb", "3000", "ETB"),
+        ("premium_yearly_usd", "30", "USD"),
+    ]
+
+    for setting_key, setting_value, currency in default_revenue_settings:
+        con.execute("""
+            INSERT OR IGNORE INTO revenue_settings
+            (setting_key, setting_value, currency)
+            VALUES (?, ?, ?)
+        """, (setting_key, setting_value, currency))
+
     # Optional first admin account. Set these environment variables before
     # starting the app; never put a real password directly in this source file.
     admin_email = os.environ.get("ADMIN_EMAIL", "").strip().lower()
@@ -616,6 +713,29 @@ def admin():
         "SELECT COUNT(*) AS total FROM applications"
     ).fetchone()["total"]
 
+    revenue_rows = con.execute("""
+        SELECT source_type, currency,
+               SUM(revenue_amount) AS total
+        FROM revenue_entries
+        WHERE status='earned'
+        GROUP BY source_type, currency
+        ORDER BY currency, source_type
+    """).fetchall()
+
+    total_revenue = con.execute("""
+        SELECT currency, SUM(revenue_amount) AS total
+        FROM revenue_entries
+        WHERE status='earned'
+        GROUP BY currency
+        ORDER BY currency
+    """).fetchall()
+
+    pending_payments = con.execute("""
+        SELECT COUNT(*) AS total
+        FROM payments
+        WHERE status='pending'
+    """).fetchone()["total"]
+
     con.close()
 
     return render_template_string("""
@@ -676,9 +796,40 @@ footer{text-align:center;color:#64748b;padding:25px}
     <article class="stat"><p>Total Applications</p><strong>{{total_applications}}</strong></article>
   </section>
 
+  <section class="panel">
+    <h2>💰 GlobalWork Revenue</h2>
+    <p class="meta">Commission rate: 10% · Only verified earned revenue is counted.</p>
+
+    {% for item in total_revenue %}
+      <div class="record">
+        <strong>{{item['total']}} {{item['currency']}}</strong>
+        <div class="meta">Total earned revenue</div>
+      </div>
+    {% else %}
+      <p class="empty">No earned revenue recorded yet.</p>
+    {% endfor %}
+
+    <h3>Revenue by Source</h3>
+    {% for item in revenue_rows %}
+      <div class="record">
+        <strong>{{item['source_type']}}</strong>
+        <div class="meta">{{item['total']}} {{item['currency']}}</div>
+      </div>
+    {% else %}
+      <p class="empty">Revenue sources will appear here after verified payments.</p>
+    {% endfor %}
+
+    <div class="record">
+      <strong>{{pending_payments}}</strong>
+      <div class="meta">Pending payments · Not counted as revenue</div>
+    </div>
+  </section>
+
   <div class="actions">
     <a class="btn" href="/admin/jobs/new">➕ Post New Job</a>
     <a class="btn dark" href="/admin/applications">📨 View Job Applications</a>
+    <a class="btn dark" href="/admin/revenue/settings">💰 Revenue Settings</a>
+    <a class="btn dark" href="/admin/job-posting-requests">📋 Job Posting Requests</a>
   </div>
 
   <section class="panel">
@@ -711,7 +862,122 @@ footer{text-align:center;color:#64748b;padding:25px}
 </body>
 </html>
 """, users=users, jobs=jobs, total_users=total_users,
-     total_jobs=total_jobs, total_applications=total_applications)
+     total_jobs=total_jobs, total_applications=total_applications,
+     revenue_rows=revenue_rows, total_revenue=total_revenue,
+     pending_payments=pending_payments)
+
+
+
+@app.route("/admin/revenue/settings", methods=["GET", "POST"])
+@admin_required
+def admin_revenue_settings():
+    setting_keys = {
+        "commission_rate": ("Commission Rate (%)", "ETB", 0, 50),
+        "job_posting_etb": ("Job Posting Fee (ETB)", "ETB", 1, 10000000),
+        "job_posting_usd": ("Job Posting Fee (USD)", "USD", 1, 100000),
+        "premium_monthly_etb": ("Premium Monthly (ETB)", "ETB", 1, 10000000),
+        "premium_monthly_usd": ("Premium Monthly (USD)", "USD", 1, 100000),
+        "premium_yearly_etb": ("Premium Yearly (ETB)", "ETB", 1, 10000000),
+        "premium_yearly_usd": ("Premium Yearly (USD)", "USD", 1, 100000),
+    }
+
+    con = database()
+    error = None
+    success = None
+
+    if request.method == "POST":
+        if not valid_csrf():
+            con.close()
+            return "Invalid security token. Please refresh and try again.", 400
+
+        try:
+            for key, (label, currency, minimum, maximum) in setting_keys.items():
+                value = float(request.form.get(key, "").strip())
+
+                if value < minimum or value > maximum:
+                    raise ValueError(label + " value is outside the allowed range.")
+
+                existing = con.execute(
+                    "SELECT setting_key FROM revenue_settings WHERE setting_key=?",
+                    (key,)
+                ).fetchone()
+
+                if existing:
+                    con.execute("""
+                        UPDATE revenue_settings
+                        SET setting_value=?, currency=?, updated_at=CURRENT_TIMESTAMP
+                        WHERE setting_key=?
+                    """, (str(value), currency, key))
+                else:
+                    con.execute("""
+                        INSERT INTO revenue_settings
+                        (setting_key, setting_value, currency)
+                        VALUES (?, ?, ?)
+                    """, (key, str(value), currency))
+
+            con.commit()
+            success = "Revenue settings saved successfully."
+
+        except (ValueError, TypeError) as exc:
+            error = str(exc) or "Please enter valid numbers."
+        except Exception:
+            con.close()
+            raise
+
+    rows = con.execute("""
+        SELECT setting_key, setting_value
+        FROM revenue_settings
+    """).fetchall()
+
+    settings = {row["setting_key"]: row["setting_value"] for row in rows}
+    con.close()
+
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Revenue Settings | GlobalWork Masher</title>
+      <style>
+        body{font-family:Arial,sans-serif;background:#f2f6fa;color:#172b4d;margin:0;padding:20px}
+        main{max-width:650px;margin:25px auto;background:white;padding:24px;border-radius:15px}
+        h1{color:#087f8c}
+        label{display:block;font-weight:bold;margin-top:16px}
+        input{width:100%;box-sizing:border-box;padding:12px;margin-top:6px;border:1px solid #ccd6df;border-radius:8px;font-size:16px}
+        button{margin-top:22px;background:#087f8c;color:white;border:0;padding:13px 20px;border-radius:8px;font-weight:bold;font-size:16px}
+        a{color:#087f8c}
+        .message{padding:12px;background:#e7f7ed;border-radius:8px;color:#176b38}
+        .error{padding:12px;background:#fff0f0;border-radius:8px;color:#a32121}
+      </style>
+    </head>
+    <body>
+      <main>
+        <h1>💰 Revenue Settings</h1>
+        <p>Admin-only settings for GlobalWork Masher.</p>
+
+        {% if success %}<p class="message">{{success}}</p>{% endif %}
+        {% if error %}<p class="error">{{error}}</p>{% endif %}
+
+        <form method="POST">
+          <input type="hidden" name="csrf" value="{{token}}">
+
+          {% for key, item in setting_keys.items() %}
+            <label>{{item[0]}}</label>
+            <input type="number" name="{{key}}" step="0.01"
+              min="{{item[2]}}" max="{{item[3]}}"
+              value="{{settings.get(key, '')}}" required>
+          {% endfor %}
+
+          <button type="submit">Save Revenue Settings</button>
+        </form>
+
+        <p><a href="/admin">← Back to Admin Dashboard</a></p>
+      </main>
+    </body>
+    </html>
+    """, setting_keys=setting_keys, settings=settings,
+         token=csrf(), error=error, success=success)
 
 
 @app.route("/admin/jobs/new", methods=["GET", "POST"])
@@ -796,6 +1062,315 @@ button:hover{background:#066873}
 """, token=csrf())
 
 
+@app.route("/jobs/post", methods=["GET", "POST"])
+@login_required
+def request_job_posting():
+    providers = {
+        "Chapa Sandbox",
+        "Telebirr Sandbox",
+        "CBE Birr Sandbox",
+        "M-Pesa Sandbox",
+        "Visa Mastercard Sandbox",
+        "PayPal Sandbox",
+    }
+
+    con = database()
+
+    if request.method == "POST":
+        if not valid_csrf():
+            con.close()
+            return "Invalid form token.", 400
+
+        title = request.form.get("title", "").strip()
+        company = request.form.get("company", "").strip()
+        location = request.form.get("location", "").strip()
+        salary = request.form.get("salary", "").strip()
+        description = request.form.get("description", "").strip()
+        currency = request.form.get("currency", "")
+        provider = request.form.get("provider", "")
+
+        if not all([title, company, description]):
+            con.close()
+            return "Please complete required fields.", 400
+
+        if currency not in {"ETB", "USD"} or provider not in providers:
+            con.close()
+            return "Invalid payment selection.", 400
+
+        setting_key = (
+            "job_posting_etb" if currency == "ETB"
+            else "job_posting_usd"
+        )
+
+        price_row = con.execute(
+            "SELECT setting_value FROM revenue_settings WHERE setting_key=?",
+            (setting_key,)
+        ).fetchone()
+
+        if not price_row:
+            con.close()
+            return "Job posting price is not configured.", 500
+
+        amount = float(price_row["setting_value"])
+        payment_reference = "GW-SBX-" + secrets.token_urlsafe(18)
+
+        con.execute("""
+            INSERT INTO job_posting_requests
+            (user_id, title, company, location, salary,
+             description, amount, currency, provider,
+             payment_reference, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            current_user()["id"], title, company, location,
+            salary, description, amount, currency, provider,
+            payment_reference, "pending"
+        ))
+
+        job_request = con.execute("""
+            SELECT id FROM job_posting_requests
+            WHERE payment_reference=?
+        """, (payment_reference,)).fetchone()
+
+        con.execute("""
+            INSERT INTO payments
+            (user_id, purpose, reference_id, provider, amount,
+             currency, status, checkout_reference)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            current_user()["id"], "job_posting",
+            job_request["id"], provider, amount,
+            currency, "pending", payment_reference
+        ))
+
+        con.commit()
+        con.close()
+
+        return render_template_string("""
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <h2>Job Posting Payment Request Saved</h2>
+        <p>Amount: {{amount}} {{currency}}</p>
+        <p>Reference: {{reference}}</p>
+        <p>Status: Pending</p>
+        <p>This is a sandbox request. No money was charged or transferred.
+        Your job will not be published until payment is verified.</p>
+        <a href="/jobs">View Jobs</a>
+        """, amount=amount, currency=currency,
+             reference=payment_reference)
+
+    prices = con.execute("""
+        SELECT setting_key, setting_value
+        FROM revenue_settings
+        WHERE setting_key IN ('job_posting_etb', 'job_posting_usd')
+    """).fetchall()
+    con.close()
+
+    price_map = {row["setting_key"]: row["setting_value"]
+                 for row in prices}
+
+    return render_template_string("""
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <h1>Post a Job - GlobalWork Masher</h1>
+    <p>Job posting fee: ETB {{etb}} / USD {{usd}}</p>
+
+    <form method="POST">
+      <input type="hidden" name="csrf" value="{{token}}">
+
+      <p><input name="title" placeholder="Job title" required></p>
+      <p><input name="company" placeholder="Company name" required></p>
+      <p><input name="location" placeholder="Location"></p>
+      <p><input name="salary" placeholder="Salary"></p>
+      <p><textarea name="description"
+         placeholder="Job description" required></textarea></p>
+
+      <p>Currency:
+        <select name="currency" required>
+          <option value="ETB">ETB</option>
+          <option value="USD">USD</option>
+        </select>
+      </p>
+
+      <p>Sandbox payment method:
+        <select name="provider" required>
+          {% for p in providers %}
+            <option value="{{p}}">{{p}}</option>
+          {% endfor %}
+        </select>
+      </p>
+
+      <button type="submit">Submit Job and Request Payment</button>
+    </form>
+    <p><a href="/jobs">Back to Jobs</a></p>
+    """, etb=price_map.get("job_posting_etb", "500"),
+         usd=price_map.get("job_posting_usd", "5"),
+         providers=sorted(providers), token=csrf())
+
+@app.route("/admin/job-posting-requests", methods=["GET"])
+@admin_required
+def admin_job_posting_requests():
+    con = database()
+    requests_list = con.execute("""
+        SELECT r.*, u.name AS user_name, u.email AS user_email
+        FROM job_posting_requests r
+        LEFT JOIN users u ON u.id = r.user_id
+        ORDER BY r.created_at DESC
+    """).fetchall()
+    con.close()
+
+    return render_template_string("""
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Posting Requests</title>
+    <h1>📋 Job Posting Requests</h1>
+    <p><a href="/admin">← Admin Dashboard</a></p>
+    {% for r in requests_list %}
+      <section style="border:1px solid #ccc;padding:16px;margin:14px 0;border-radius:10px">
+        <h3>{{r['title']}}</h3>
+        <p>Company: {{r['company']}}</p>
+        <p>Applicant: {{r['user_name']}} ({{r['user_email']}})</p>
+        <p>Location: {{r['location']}}</p>
+        <p>Salary: {{r['salary']}}</p>
+        <p>Description: {{r['description']}}</p>
+        <p>Fee: {{r['amount']}} {{r['currency']}}</p>
+        <p>Provider: {{r['provider']}}</p>
+        <p>Reference: <strong>{{r['payment_reference']}}</strong></p>
+        <p>Status: <strong>{{r['status']}}</strong></p>
+        {% if r['status'] == 'pending' %}
+        <form method="POST" action="/admin/job-posting-requests/{{r['id']}}/review">
+          <input type="hidden" name="csrf" value="{{token}}">
+          <label>Verified transaction ID (approval only)</label><br>
+          <input name="transaction_id" maxlength="200" required>
+          <p><label><input type="checkbox" name="payment_verified" value="yes" required>
+          I independently verified that the real payment was received.</label></p>
+          <button name="decision" value="approve">Verify Payment & Publish Job</button>
+        </form>
+        <form method="POST" action="/admin/job-posting-requests/{{r['id']}}/review">
+          <input type="hidden" name="csrf" value="{{token}}">
+          <button name="decision" value="reject">Reject Request</button>
+        </form>
+        {% endif %}
+      </section>
+    {% else %}
+      <p>No job posting requests found.</p>
+    {% endfor %}
+    """, requests_list=requests_list, token=csrf())
+
+
+@app.route("/admin/job-posting-requests/<int:request_id>/review",
+           methods=["POST"])
+@admin_required
+def review_job_posting_request(request_id):
+    if not valid_csrf():
+        return "Invalid security token.", 400
+
+    decision = request.form.get("decision", "")
+    transaction_id = request.form.get("transaction_id", "").strip()
+    payment_verified = request.form.get("payment_verified") == "yes"
+
+    if decision not in {"approve", "reject"}:
+        return "Invalid review decision.", 400
+
+    con = database()
+    item = con.execute("""
+        SELECT * FROM job_posting_requests
+        WHERE id=?
+    """, (request_id,)).fetchone()
+
+    if not item:
+        con.close()
+        return "Job posting request not found.", 404
+
+    if item["status"] != "pending":
+        con.close()
+        return "This request has already been reviewed.", 409
+
+    if decision == "approve":
+        if not transaction_id or not payment_verified:
+            con.close()
+            return "Real payment verification and transaction ID are required.", 400
+
+        payment = con.execute("""
+            SELECT * FROM payments
+            WHERE purpose='job_posting'
+              AND reference_id=?
+              AND user_id=?
+              AND checkout_reference=?
+              AND status='pending'
+        """, (
+            request_id, item["user_id"], item["payment_reference"]
+        )).fetchone()
+
+        if not payment:
+            con.close()
+            return "Matching pending payment record not found.", 409
+
+        if (payment["currency"] != item["currency"]
+                or float(payment["amount"]) != float(item["amount"])):
+            con.close()
+            return "Payment amount or currency does not match.", 409
+
+        duplicate_transaction = con.execute("""
+            SELECT id FROM payments
+            WHERE transaction_id=?
+        """, (transaction_id,)).fetchone()
+
+        if duplicate_transaction:
+            con.close()
+            return "This transaction ID has already been used.", 409
+
+        con.execute("""
+            INSERT INTO jobs(title, company, location, salary, description)
+            VALUES (?, ?, ?, ?, ?)
+        """, (
+            item["title"], item["company"], item["location"],
+            item["salary"], item["description"]
+        ))
+
+        con.execute("""
+            UPDATE payments
+            SET status='paid', transaction_id=?,
+                updated_at=CURRENT_TIMESTAMP
+            WHERE purpose='job_posting'
+              AND reference_id=?
+              AND status='pending'
+        """, (transaction_id, request_id))
+
+        con.execute("""
+            INSERT INTO revenue_entries
+            (source_type, reference_id, payment_reference, user_id,
+             gross_amount, commission_rate, revenue_amount,
+             currency, status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, (
+            "job_posting", request_id, item["payment_reference"],
+            item["user_id"], item["amount"], 0,
+            item["amount"], item["currency"], "earned"
+        ))
+
+        con.execute("""
+            UPDATE job_posting_requests
+            SET status='approved'
+            WHERE id=? AND status='pending'
+        """, (request_id,))
+
+    else:
+        con.execute("""
+            UPDATE job_posting_requests
+            SET status='rejected'
+            WHERE id=? AND status='pending'
+        """, (request_id,))
+
+        con.execute("""
+            UPDATE payments
+            SET status='rejected', updated_at=CURRENT_TIMESTAMP
+            WHERE purpose='job_posting'
+              AND reference_id=?
+              AND status='pending'
+        """, (request_id,))
+
+    con.commit()
+    con.close()
+    return redirect("/admin/job-posting-requests")
+
+
 @app.route("/jobs")
 def jobs():
     search = request.args.get("q", "").strip()
@@ -877,7 +1452,15 @@ def jobs():
         </form>
       </div>
 
-      <p class="jobs-count">
+      <div style="margin:18px 0;text-align:center">
+  <a href="/jobs/post"
+     style="display:inline-block;background:#087f8c;color:white;
+     padding:13px 24px;border-radius:9px;text-decoration:none;
+     font-weight:bold">
+    ➕ Post a Job
+  </a>
+</div>
+<p class="jobs-count">
         <strong>{{jobs|length}}</strong> job opportunities found
       </p>
 
