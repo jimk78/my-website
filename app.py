@@ -374,6 +374,7 @@ def home():
 <!DOCTYPE html>
 <html lang="en">
 <head>
+ <meta name="google-site-verification" content="oTjJFf2wq7EQIHs6AzZNcD2AbJlC_J1qBhm24KkqjFY" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlobalWork | Work Globally. Earn Digitally.</title>
