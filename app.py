@@ -6,6 +6,7 @@ import secrets
 import psycopg
 from psycopg.rows import dict_row
 from functools import wraps
+from datetime import datetime, timedelta
 
 app = Flask(__name__)
 app.secret_key = os.environ["SECRET_KEY"]
@@ -830,6 +831,7 @@ footer{text-align:center;color:#64748b;padding:25px}
     <a class="btn dark" href="/admin/applications">📨 View Job Applications</a>
     <a class="btn dark" href="/admin/revenue/settings">💰 Revenue Settings</a>
     <a class="btn dark" href="/admin/job-posting-requests">📋 Job Posting Requests</a>
+    <a class="btn dark" href="/admin/premium-requests">⭐ Premium Subscription Requests</a>
   </div>
 
   <section class="panel">
@@ -2320,6 +2322,371 @@ def create_sandbox_payment():
     </body>
     </html>
     """, reference=checkout_reference)
+
+
+
+@app.route("/premium", methods=["GET"])
+@login_required
+def premium():
+    con = database()
+    rows = con.execute(
+        "SELECT setting_key, setting_value FROM revenue_settings"
+    ).fetchall()
+    con.close()
+    prices = {r["setting_key"]: r["setting_value"] for r in rows}
+
+    providers = [
+        "Chapa Sandbox", "Telebirr Sandbox", "CBE Birr Sandbox",
+        "M-Pesa Sandbox", "Visa Mastercard Sandbox", "PayPal Sandbox"
+    ]
+
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>GlobalWork Premium</title>
+    </head>
+    <body>
+      <h1>⭐ GlobalWork Premium</h1>
+      <p>Choose your Premium subscription plan.</p>
+
+      <section>
+        <h2>Monthly Premium</h2>
+        <p>ETB {{prices.get('premium_monthly_etb', '300')}}</p>
+        <p>USD {{prices.get('premium_monthly_usd', '3')}}</p>
+      </section>
+
+      <section>
+        <h2>Yearly Premium</h2>
+        <p>ETB {{prices.get('premium_yearly_etb', '3000')}}</p>
+        <p>USD {{prices.get('premium_yearly_usd', '30')}}</p>
+      </section>
+
+      <form method="POST" action="/premium/subscribe">
+        <input type="hidden" name="csrf" value="{{token}}">
+
+        <p><label>Subscription Plan</label>
+        <select name="plan" required>
+          <option value="monthly">Monthly</option>
+          <option value="yearly">Yearly</option>
+        </select></p>
+
+        <p><label>Currency</label>
+        <select name="currency" required>
+          <option value="ETB">ETB</option>
+          <option value="USD">USD</option>
+        </select></p>
+
+        <p><label>Payment Provider</label>
+        <select name="provider" required>
+          {% for provider in providers %}
+            <option value="{{provider}}">{{provider}}</option>
+          {% endfor %}
+        </select></p>
+
+        <button type="submit">Request Premium Subscription</button>
+      </form>
+
+      <p><strong>Important:</strong> Sandbox request only. No money is charged or transferred. Premium becomes active only after an administrator verifies the real payment.</p>
+      <p><a href="/my-payments">My Payments</a></p>
+      <p><a href="/dashboard">Dashboard</a></p>
+    </body>
+    </html>
+    """, prices=prices, providers=providers, token=csrf())
+
+
+@app.route("/premium/subscribe", methods=["POST"])
+@login_required
+def premium_subscribe():
+    if not valid_csrf():
+        return "Invalid security token.", 400
+
+    plan = request.form.get("plan", "").strip()
+    currency = request.form.get("currency", "").strip().upper()
+    provider = request.form.get("provider", "").strip()
+
+    if plan not in {"monthly", "yearly"}:
+        return "Invalid subscription plan.", 400
+
+    if currency not in {"ETB", "USD"}:
+        return "Invalid currency.", 400
+
+    providers = {
+        "Chapa Sandbox", "Telebirr Sandbox", "CBE Birr Sandbox",
+        "M-Pesa Sandbox", "Visa Mastercard Sandbox", "PayPal Sandbox"
+    }
+    if provider not in providers:
+        return "Invalid payment provider.", 400
+
+    setting_key = "premium_" + plan + "_" + currency.lower()
+    user = current_user()
+    if not user:
+        return redirect("/login")
+
+    reference = "GW-SBX-PREM-" + secrets.token_hex(8).upper()
+    con = database()
+
+    try:
+        setting = con.execute(
+            "SELECT setting_value FROM revenue_settings WHERE setting_key=?",
+            (setting_key,)
+        ).fetchone()
+
+        if not setting:
+            con.close()
+            return "Subscription price is not configured.", 500
+
+        amount = float(setting["setting_value"])
+        if not amount > 0:
+            con.close()
+            return "Invalid subscription price.", 500
+
+        con.execute("""
+            INSERT INTO premium_subscriptions
+            (user_id, plan_name, amount, currency, status, payment_reference)
+            VALUES (?, ?, ?, ?, 'pending', ?)
+        """, (user["id"], plan, amount, currency, reference))
+
+        subscription = con.execute("""
+            SELECT id FROM premium_subscriptions
+            WHERE payment_reference=?
+        """, (reference,)).fetchone()
+
+        if not subscription:
+            raise RuntimeError("Subscription record could not be created.")
+
+        con.execute("""
+            INSERT INTO payments
+            (user_id, purpose, reference_id, provider, amount,
+             currency, status, checkout_reference)
+            VALUES (?, 'premium_subscription', ?, ?, ?, ?, 'pending', ?)
+        """, (
+            user["id"], subscription["id"], provider,
+            amount, currency, reference
+        ))
+
+        con.commit()
+
+    except Exception:
+        con.rollback()
+        con.close()
+        raise
+
+    con.close()
+
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Premium Request Created</title>
+    </head>
+    <body>
+      <h1>⭐ Premium Request Created</h1>
+      <p>Plan: {{plan}}</p>
+      <p>Amount: {{amount}} {{currency}}</p>
+      <p>Provider: {{provider}}</p>
+      <p>Reference: <strong>{{reference}}</strong></p>
+      <p>Status: <strong>Pending</strong></p>
+      <p><strong>Important:</strong> This is a sandbox request. No money was charged or transferred. Your Premium subscription is not active until an administrator verifies the real payment.</p>
+      <p><a href="/my-payments">View Payment History</a></p>
+      <p><a href="/premium">Back to Premium</a></p>
+    </body>
+    </html>
+    """, plan=plan, amount=amount, currency=currency,
+       provider=provider, reference=reference)
+
+
+@app.route("/admin/premium-requests", methods=["GET"])
+@admin_required
+def admin_premium_requests():
+    con = database()
+    requests_list = con.execute("""
+        SELECT s.*, u.name AS user_name, u.email AS user_email,
+               p.provider, p.status AS payment_status,
+               p.transaction_id
+        FROM premium_subscriptions s
+        LEFT JOIN users u ON u.id=s.user_id
+        LEFT JOIN payments p
+          ON p.purpose='premium_subscription'
+         AND p.reference_id=s.id
+         AND p.user_id=s.user_id
+         AND p.checkout_reference=s.payment_reference
+        ORDER BY s.id DESC
+    """).fetchall()
+    con.close()
+
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Premium Subscription Requests</title>
+    </head>
+    <body>
+      <h1>⭐ Premium Subscription Requests</h1>
+      <p><a href="/admin">Admin Dashboard</a></p>
+
+      {% for r in requests_list %}
+        <section style="border:1px solid #ccc;padding:16px;margin:14px 0;border-radius:10px">
+          <h3>{{r['plan_name'].title()}} Premium</h3>
+          <p>User: {{r['user_name']}} ({{r['user_email']}})</p>
+          <p>Amount: {{r['amount']}} {{r['currency']}}</p>
+          <p>Provider: {{r['provider']}}</p>
+          <p>Reference: <strong>{{r['payment_reference']}}</strong></p>
+          <p>Payment status: {{r['payment_status']}}</p>
+          <p>Subscription status: <strong>{{r['status']}}</strong></p>
+
+          {% if r['status'] == 'pending' %}
+            <form method="POST" action="/admin/premium-requests/{{r['id']}}/review">
+              <input type="hidden" name="csrf" value="{{token}}">
+              <label>Verified transaction ID</label>
+              <input name="transaction_id" maxlength="200" required>
+              <p>
+                <label>
+                  <input type="checkbox" name="payment_verified" value="yes" required>
+                  I independently verified that the real payment was received.
+                </label>
+              </p>
+              <button name="decision" value="approve">Verify Payment & Activate Premium</button>
+            </form>
+
+            <form method="POST" action="/admin/premium-requests/{{r['id']}}/review">
+              <input type="hidden" name="csrf" value="{{token}}">
+              <button name="decision" value="reject">Reject Request</button>
+            </form>
+          {% endif %}
+        </section>
+      {% else %}
+        <p>No Premium requests found.</p>
+      {% endfor %}
+    </body>
+    </html>
+    """, requests_list=requests_list, token=csrf())
+
+
+@app.route("/admin/premium-requests/<int:subscription_id>/review",
+           methods=["POST"])
+@admin_required
+def review_premium_request(subscription_id):
+    if not valid_csrf():
+        return "Invalid security token.", 400
+
+    decision = request.form.get("decision", "").strip()
+    transaction_id = request.form.get("transaction_id", "").strip()
+    payment_verified = request.form.get("payment_verified") == "yes"
+
+    if decision not in {"approve", "reject"}:
+        return "Invalid review decision.", 400
+
+    if decision == "approve" and (
+        not transaction_id or len(transaction_id) > 200 or not payment_verified
+    ):
+        return "Real payment verification and transaction ID are required.", 400
+
+    con = database()
+
+    try:
+        item = con.execute("""
+            SELECT * FROM premium_subscriptions WHERE id=?
+        """, (subscription_id,)).fetchone()
+
+        if not item:
+            con.close()
+            return "Premium request not found.", 404
+
+        if item["status"] != "pending":
+            con.close()
+            return "This request has already been reviewed.", 409
+
+        payment = con.execute("""
+            SELECT * FROM payments
+            WHERE purpose='premium_subscription'
+              AND reference_id=?
+              AND user_id=?
+              AND checkout_reference=?
+              AND status='pending'
+        """, (
+            subscription_id, item["user_id"], item["payment_reference"]
+        )).fetchone()
+
+        if not payment:
+            con.close()
+            return "Matching pending payment record not found.", 409
+
+        if (payment["currency"] != item["currency"]
+                or float(payment["amount"]) != float(item["amount"])):
+            con.close()
+            return "Payment amount or currency does not match.", 409
+
+        if decision == "approve":
+            duplicate = con.execute("""
+                SELECT id FROM payments WHERE transaction_id=?
+            """, (transaction_id,)).fetchone()
+
+            if duplicate:
+                con.close()
+                return "This transaction ID has already been used.", 409
+
+            now = datetime.utcnow()
+            duration = 30 if item["plan_name"] == "monthly" else 365
+            starts_at = now.isoformat(sep=" ", timespec="seconds")
+            ends_at = (now + timedelta(days=duration)).isoformat(
+                sep=" ", timespec="seconds"
+            )
+
+            con.execute("""
+                UPDATE payments
+                SET status='paid', transaction_id=?,
+                    updated_at=CURRENT_TIMESTAMP
+                WHERE id=? AND status='pending'
+            """, (transaction_id, payment["id"]))
+
+            con.execute("""
+                UPDATE premium_subscriptions
+                SET status='active', starts_at=?, ends_at=?
+                WHERE id=? AND status='pending'
+            """, (starts_at, ends_at, subscription_id))
+
+            con.execute("""
+                INSERT INTO revenue_entries
+                (source_type, reference_id, payment_reference, user_id,
+                 gross_amount, commission_rate, revenue_amount,
+                 currency, status)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                "premium_subscription", subscription_id,
+                item["payment_reference"], item["user_id"],
+                item["amount"], 0, item["amount"],
+                item["currency"], "earned"
+            ))
+
+        else:
+            con.execute("""
+                UPDATE premium_subscriptions
+                SET status='rejected'
+                WHERE id=? AND status='pending'
+            """, (subscription_id,))
+
+            con.execute("""
+                UPDATE payments
+                SET status='cancelled', updated_at=CURRENT_TIMESTAMP
+                WHERE id=? AND status='pending'
+            """, (payment["id"],))
+
+        con.commit()
+
+    except Exception:
+        con.rollback()
+        con.close()
+        raise
+
+    con.close()
+    return redirect("/admin/premium-requests")
 
 
 @app.route("/logout")
