@@ -377,10 +377,10 @@ def home():
  <meta name="google-site-verification" content="oTjJFf2wq7EQIHs6AzZNcD2AbJlC_J1qBhm24KkqjFY" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GlobalWork | Work Globally. Earn Digitally.</title>
-<meta name="description" content="GlobalWork is an online platform connecting people with job opportunities, digital work, freelance services, and skill-based opportunities around the world.">
+<title>GlobalWork Masher | Work Globally. Earn Digitally.</title>
+<meta name="description" content="GlobalWork Masher connects people worldwide with online jobs, freelance opportunities, digital services, and digital work.">
 
-<meta name="keywords" content="GlobalWork, online jobs, digital work, freelance jobs, job opportunities, remote work">
+<meta name="keywords" content="GlobalWork Masher, online jobs, freelance jobs, digital services, remote work, global opportunities">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -425,7 +425,12 @@ footer p{color:#cbd5e1;margin-top:7px}
 </head>
 <body>
 <header>
- <div class="brand">🌍 GlobalWork</div>
+ <div class="brand">
+  <img src="/static/images/globalwork-logo.png"
+       alt="GlobalWork Masher Logo"
+       style="width:55px;height:55px;object-fit:contain;vertical-align:middle;border-radius:50%;margin-right:10px;">
+  <span>GlobalWork Masher</span>
+</div>
  <nav>
   <a href="/">Home</a>
   <a href="/jobs">Jobs</a>
@@ -487,9 +492,9 @@ footer p{color:#cbd5e1;margin-top:7px}
 </div>
 
 <footer>
- <h2>🌍 GlobalWork</h2>
+ <h2>🌍 GlobalWork Masher</h2>
  <p>Work Globally. Earn Digitally.</p>
- <p>© 2026 GlobalWork. All rights reserved.</p>
+ <p>© 2026 GlobalWork Masher. All rights reserved.</p>
 </footer>
 </body>
 </html>
@@ -699,7 +704,7 @@ footer{text-align:center;color:#64748b;padding:25px}
     {% endfor %}
   </section>
 </main>
-<footer>© GlobalWork · Admin Dashboard</footer>
+<footer>© GlobalWork Masher · Admin Dashboard</footer>
 </body>
 </html>
 """, users=users, jobs=jobs, total_users=total_users,
