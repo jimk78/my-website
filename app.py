@@ -2696,6 +2696,39 @@ def logout():
 
 
 
+
+@app.route("/robots.txt")
+def robots_txt():
+    content = """User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /my-payments
+Disallow: /payments
+Disallow: /premium
+Disallow: /logout
+
+Sitemap: https://globalwork-jimk78.onrender.com/sitemap.xml
+"""
+    return app.response_class(content, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap_xml():
+    base = "https://globalwork-jimk78.onrender.com"
+    pages = ["/", "/jobs", "/marketplace", "/micro-jobs", "/services"]
+    urls = "".join(
+        f"<url><loc>{base}{page}</loc></url>" for page in pages
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + urls +
+        '</urlset>'
+    )
+    return app.response_class(xml, mimetype="application/xml")
+
+
 # GLOBALWORK_CUSTOM_THEME: responsive visual design layer.
 @app.after_request
 def add_globalwork_theme(response):
