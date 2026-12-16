@@ -386,7 +386,7 @@ def home():
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#f3f7fa;color:#172b4d;line-height:1.6}
 header{background:#10243a;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.brand{font-size:25px;font-weight:bold;color:#55d6c2}
+.brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:25px;font-weight:bold;color:#55d6c2}
 nav{display:flex;gap:20px;flex-wrap:wrap}
 nav a{color:white;text-decoration:none;font-weight:bold}
 nav a:hover{color:#55d6c2}
@@ -414,7 +414,10 @@ section{padding:55px 6%;text-align:center}
 footer{background:#0b1c2d;color:white;text-align:center;padding:30px 15px}
 footer p{color:#cbd5e1;margin-top:7px}
 @media(max-width:600px){
+ .brand{font-size:20px;gap:8px}
+ .brand img{width:48px!important;height:48px!important}
  header{justify-content:center;text-align:center}
+ nav{width:100%;justify-content:center;gap:10px 14px;font-size:14px}
  nav{justify-content:center;gap:14px}
  .hero{padding:60px 17px}
  .search{flex-direction:column}
@@ -1751,7 +1754,7 @@ def add_globalwork_theme(response):
         if "GLOBALWORK_CUSTOM_THEME" not in html:
             theme = "\n<style>\n:root{--navy:#10243a;--navy2:#183b56;--teal:#087f8c;--gold:#e8b84a;--ink:#1c2935;--wash:#f2f6f8;--line:#dce5ea}\n*{box-sizing:border-box}\nhtml{background:var(--wash)}\nbody{max-width:920px;margin:24px auto;padding:28px 30px 36px;background:#fff;color:var(--ink);font-family:Inter,'Segoe UI',Arial,sans-serif;font-size:17px;line-height:1.65;border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 36px rgba(16,36,58,.08)}\nh1{color:var(--navy);font-size:clamp(2rem,7vw,3rem);line-height:1.15;letter-spacing:-.04em;margin:0 0 22px}\nh2{color:var(--navy2);font-size:clamp(1.45rem,5vw,2rem);margin:28px 0 12px}\nh3{color:var(--navy2)} p{margin:10px 0 16px}\na{color:var(--teal);font-weight:650;text-decoration:none}a:hover{text-decoration:underline;color:var(--navy)}\nbutton,input[type=submit]{appearance:none;border:0;border-radius:10px;padding:12px 20px;background:var(--teal);color:white;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(8,127,140,.18)}\nbutton:hover,input[type=submit]:hover{background:var(--navy2)}\ninput,textarea,select{width:100%;max-width:100%;padding:13px 14px;border:1px solid #c8d5dd;border-radius:10px;background:#fbfdfe;color:var(--ink);font:inherit;margin-top:5px}\ntextarea{min-height:130px;resize:vertical}input:focus,textarea:focus,select:focus{outline:3px solid rgba(8,127,140,.15);border-color:var(--teal)}\nform{max-width:680px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}strong{color:var(--navy)}\nbody>h1:first-of-type{padding:20px 22px;margin:-28px -30px 26px;color:white;background:linear-gradient(120deg,var(--navy),var(--navy2) 65%,var(--teal));border-radius:17px 17px 0 0;border-bottom:4px solid var(--gold)}\n@media(max-width:600px){body{margin:0;padding:20px 17px 30px;border:0;border-radius:0;box-shadow:none;font-size:16px}body>h1:first-of-type{margin:-20px -17px 22px;padding:22px 17px;border-radius:0}button{width:100%}}\n</style>\n"
             if "</head>" in html:
-                html = html.replace("</head>", theme + "\\n</head>", 1)
+                html = html.replace("</head>", theme + "\n</head>", 1)
             else:
                 html = theme + html
             if '<meta name="viewport"' not in html:
