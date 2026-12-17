@@ -479,6 +479,17 @@ def home():
 <meta name="description" content="GlobalWork Masher connects people worldwide with online jobs, freelance opportunities, digital services, and digital work.">
 
 <meta name="keywords" content="GlobalWork Masher, online jobs, freelance jobs, digital services, remote work, global opportunities">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "GlobalWork Masher",
+  "url": "https://globalwork-jimk78.onrender.com/",
+  "logo": "https://globalwork-jimk78.onrender.com/static/images/globalwork-logo.png",
+  "description": "GlobalWork Masher connects people worldwide with online jobs, freelance opportunities, digital services, and digital work."
+}
+</script>
+
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
