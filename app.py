@@ -475,18 +475,18 @@ def home():
  <meta name="google-site-verification" content="oTjJFf2wq7EQIHs6AzZNcD2AbJlC_J1qBhm24KkqjFY" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GlobalWork Masher | Work Globally. Earn Digitally.</title>
-<meta name="description" content="GlobalWork Masher connects people worldwide with online jobs, freelance opportunities, digital services, and digital work.">
+<title>GlobalWork Trading11 | Work Globally. Earn Digitally.</title>
+<meta name="description" content="GlobalWork Trading11 connects people worldwide with online jobs, freelance opportunities, digital services, and digital work.">
 
-<meta name="keywords" content="GlobalWork Masher, online jobs, freelance jobs, digital services, remote work, global opportunities">
+<meta name="keywords" content="GlobalWork Trading11, online jobs, freelance jobs, digital services, remote work, global opportunities">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "name": "GlobalWork Masher",
+  "name": "GlobalWork Trading11",
   "url": "https://globalwork-jimk78.onrender.com/",
   "logo": "https://globalwork-jimk78.onrender.com/static/images/globalwork-logo.png",
-  "description": "GlobalWork Masher connects people worldwide with online jobs, freelance opportunities, digital services, and digital work."
+  "description": "GlobalWork Trading11 connects people worldwide with online jobs, freelance opportunities, digital services, and digital work."
 }
 </script>
 
@@ -539,9 +539,9 @@ footer p{color:#cbd5e1;margin-top:7px}
 <header>
  <div class="brand">
   <img src="/static/images/globalwork-logo.png"
-       alt="GlobalWork Masher Logo"
+       alt="GlobalWork Trading11 Logo"
        style="width:55px;height:55px;object-fit:contain;vertical-align:middle;border-radius:50%;margin-right:10px;">
-  <span>GlobalWork Masher</span>
+  <span>GlobalWork Trading11</span>
 </div>
  <nav>
   <a href="/">Home</a>
@@ -604,9 +604,9 @@ footer p{color:#cbd5e1;margin-top:7px}
 </div>
 
 <footer>
- <h2>🌍 GlobalWork Masher</h2>
+ <h2>🌍 GlobalWork Trading11</h2>
  <p>Work Globally. Earn Digitally.</p>
- <p>© 2026 GlobalWork Masher. All rights reserved.</p>
+ <p>© 2026 GlobalWork Trading11. All rights reserved.</p>
 </footer>
 </body>
 </html>
@@ -871,7 +871,7 @@ footer{text-align:center;color:#64748b;padding:25px}
     {% endfor %}
   </section>
 </main>
-<footer>© GlobalWork Masher · Admin Dashboard</footer>
+<footer>© GlobalWork Trading11 · Admin Dashboard</footer>
 </body>
 </html>
 """, users=users, jobs=jobs, total_users=total_users,
@@ -951,7 +951,7 @@ def admin_revenue_settings():
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>Revenue Settings | GlobalWork Masher</title>
+      <title>Revenue Settings | GlobalWork Trading11</title>
       <style>
         body{font-family:Arial,sans-serif;background:#f2f6fa;color:#172b4d;margin:0;padding:20px}
         main{max-width:650px;margin:25px auto;background:white;padding:24px;border-radius:15px}
@@ -967,7 +967,7 @@ def admin_revenue_settings():
     <body>
       <main>
         <h1>💰 Revenue Settings</h1>
-        <p>Admin-only settings for GlobalWork Masher.</p>
+        <p>Admin-only settings for GlobalWork Trading11.</p>
 
         {% if success %}<p class="message">{{success}}</p>{% endif %}
         {% if error %}<p class="error">{{error}}</p>{% endif %}
@@ -1182,7 +1182,7 @@ def request_job_posting():
 
     return render_template_string("""
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <h1>Post a Job - GlobalWork Masher</h1>
+    <h1>Post a Job - GlobalWork Trading11</h1>
     <p>Job posting fee: ETB {{etb}} / USD {{usd}}</p>
 
     <form method="POST">
