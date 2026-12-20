@@ -2705,7 +2705,36 @@ def logout():
     session.clear()
     return redirect("/login")
 
+@app.route("/about")
+def about():
+    return render_template_string("""
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>About GlobalWork Trading11 | Our Mission</title>
+      <meta name="description" content="Learn about GlobalWork Trading11, a platform connecting people with online jobs, digital services and work opportunities.">
+    </head>
+    <body>
+      <h1>About GlobalWork Trading11</h1>
+      <p>GlobalWork Trading11 connects people with online job opportunities, freelance work and professional digital services.</p>
 
+      <h2>Our Mission</h2>
+      <p>Our mission is to make digital work opportunities easier to discover and access.</p>
+
+      <h2>What We Offer</h2>
+      <ul>
+        <li>Online job opportunities</li>
+        <li>Marketplace services</li>
+        <li>Micro-job opportunities</li>
+        <li>Professional digital services</li>
+      </ul>
+
+      <p><a href="/">Home</a> | <a href="/jobs">Browse Jobs</a></p>
+    </body>
+    </html>
+    """)
 
 
 @app.route("/robots.txt")
@@ -2727,7 +2756,7 @@ Sitemap: https://globalwork-jimk78.onrender.com/sitemap.xml
 @app.route("/sitemap.xml")
 def sitemap_xml():
     base = "https://globalwork-jimk78.onrender.com"
-    pages = ["/", "/jobs", "/marketplace", "/micro-jobs", "/services"]
+    pages = ["/", "/about", "/jobs", "/marketplace", "/micro-jobs", "/services"]
     urls = "".join(
         f"<url><loc>{base}{page}</loc></url>" for page in pages
     )
