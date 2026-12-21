@@ -548,7 +548,8 @@ footer p{color:#cbd5e1;margin-top:7px}
   <a href="/jobs">Jobs</a>
   <a href="/marketplace">Marketplace</a>
   <a href="/micro-jobs">Micro Jobs</a>
-  <a href="/payments">Payment Methods</a>
+<a href="/about">About</a>  
+<a href="/payments">Payment Methods</a>
   <a href="/register">Register</a>
   <a href="/login">Login</a>
  </nav>
