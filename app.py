@@ -2705,6 +2705,7 @@ def logout():
     session.clear()
     return redirect("/login")
 
+
 @app.route("/about")
 def about():
     return render_template_string("""
@@ -2713,28 +2714,143 @@ def about():
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>About GlobalWork Trading11 | Our Mission</title>
-      <meta name="description" content="Learn about GlobalWork Trading11, a platform connecting people with online jobs, digital services and work opportunities.">
+
+      <title>About GlobalWork Trading11 | Online Jobs and Digital Services</title>
+
+      <meta name="description" content="Discover GlobalWork Trading11, an online platform for job opportunities, freelance work, marketplace services and micro-jobs.">
+
+      <link rel="canonical" href="https://globalwork-jimk78.onrender.com/about">
+
+      <style>
+        * { box-sizing: border-box; }
+
+        body {
+          margin: 0;
+          padding: 20px;
+          font-family: Arial, sans-serif;
+          background: #f1f5f9;
+          color: #263445;
+          line-height: 1.7;
+        }
+
+        .about-container {
+          max-width: 900px;
+          margin: 20px auto;
+          background: white;
+          border-radius: 16px;
+          overflow: hidden;
+          box-shadow: 0 5px 25px rgba(0,0,0,.08);
+        }
+
+        .about-header {
+          background: linear-gradient(120deg,#10243a,#087f8c);
+          color: white;
+          padding: 35px 25px;
+        }
+
+        .about-header h1 {
+          color: white;
+          margin: 0;
+          font-size: 32px;
+        }
+
+        .about-nav {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 18px;
+          padding: 16px 25px;
+          background: #eaf1f5;
+        }
+
+        .about-nav a {
+          color: #087f8c;
+          font-weight: bold;
+          text-decoration: none;
+        }
+
+        .about-content {
+          padding: 25px;
+        }
+
+        .about-content h2 {
+          color: #10243a;
+          margin-top: 25px;
+        }
+
+        .about-content li {
+          margin-bottom: 8px;
+        }
+
+        .about-footer {
+          background: #10243a;
+          color: white;
+          padding: 20px 25px;
+          text-align: center;
+        }
+
+        @media(max-width:600px) {
+          body { padding: 8px; }
+          .about-header h1 { font-size: 26px; }
+          .about-content { padding: 18px; }
+        }
+      </style>
     </head>
+
     <body>
-      <h1>About GlobalWork Trading11</h1>
-      <p>GlobalWork Trading11 connects people with online job opportunities, freelance work and professional digital services.</p>
+      <div class="about-container">
 
-      <h2>Our Mission</h2>
-      <p>Our mission is to make digital work opportunities easier to discover and access.</p>
+        <header class="about-header">
+          <h1>About GlobalWork Trading11</h1>
+          <p>Work Globally. Earn Digitally.</p>
+        </header>
 
-      <h2>What We Offer</h2>
-      <ul>
-        <li>Online job opportunities</li>
-        <li>Marketplace services</li>
-        <li>Micro-job opportunities</li>
-        <li>Professional digital services</li>
-      </ul>
+        <nav class="about-nav">
+          <a href="/">Home</a>
+          <a href="/jobs">Jobs</a>
+          <a href="/marketplace">Marketplace</a>
+          <a href="/micro-jobs">Micro Jobs</a>
+          <a href="/services">Services</a>
+        </nav>
 
-      <p><a href="/">Home</a> | <a href="/jobs">Browse Jobs</a></p>
+        <main class="about-content">
+          <h2>Who We Are</h2>
+          <p>
+            GlobalWork Trading11 is an online platform connecting
+            people with job opportunities, freelance work,
+            marketplace services and digital work opportunities.
+          </p>
+
+          <h2>Our Mission</h2>
+          <p>
+            Our mission is to make digital work opportunities
+            easier to discover and access.
+          </p>
+
+          <h2>What We Offer</h2>
+          <ul>
+            <li>Online job opportunities</li>
+            <li>Marketplace services</li>
+            <li>Micro-job opportunities</li>
+            <li>Professional digital services</li>
+          </ul>
+
+          <h2>Our Vision</h2>
+          <p>
+            We aim to build a platform where people can discover
+            useful work opportunities and connect with digital services.
+          </p>
+        </main>
+
+        <footer class="about-footer">
+          <p>GlobalWork Trading11</p>
+          <p>Work Globally. Earn Digitally.</p>
+        </footer>
+
+      </div>
     </body>
     </html>
     """)
+
 
 
 @app.route("/robots.txt")
