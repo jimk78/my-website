@@ -2720,11 +2720,30 @@ def about():
 
       <title>About GlobalWork Trading11 | Online Jobs and Digital Services</title>
 
-      <meta name="description" content="Discover GlobalWork Trading11, an online platform for job opportunities, freelance work, marketplace services and micro-jobs.">
+        <meta name="description" content="Discover GlobalWork Trading11, a global digital platform for online jobs, freelance opportunities, micro-jobs, marketplace products and professional digital services. Explore opportunities and connect with digital services.">
+
+<meta name="keywords" content="GlobalWork Trading11, online jobs, freelance opportunities, micro jobs, digital services, online marketplace, remote work">
+
+<meta property="og:title" content="About GlobalWork Trading11 | Work Globally. Earn Digitally.">
+
+<meta property="og:description" content="Discover online jobs, freelance opportunities, marketplace products and digital services with GlobalWork Trading11.">
+
+<meta property="og:type" content="website">
+
+<meta property="og:url" content="https://globalwork-jimk78.onrender.com/about">
 
       <link rel="canonical" href="https://globalwork-jimk78.onrender.com/about">
 
-      <style>
+      <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "GlobalWork Trading11",
+  "url": "https://globalwork-jimk78.onrender.com/",
+  "description": "An online platform connecting people with online jobs, freelance opportunities, marketplace services and digital work."
+}
+</script>
+<style>
         * { box-sizing: border-box; }
 
         body {
