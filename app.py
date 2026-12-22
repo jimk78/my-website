@@ -1922,7 +1922,9 @@ def marketplace():
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>GlobalWork | Marketplace</title>
+      <title>GlobalWork Trading11 Marketplace | Digital Services</title>
+<meta name="description" content="Explore GlobalWork Trading11 Marketplace for digital services, GIS and engineering, design, web development, data, writing, marketing and virtual assistance.">
+<link rel="canonical" href="https://globalwork-jimk78.onrender.com/marketplace">
       <style>
         .market-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
         .market-card{background:#f7fafc;padding:22px;border:1px solid #dce5ea;border-radius:14px}
