@@ -2808,41 +2808,85 @@ def about():
         </header>
 
         <nav class="about-nav">
-          <a href="/">Home</a>
+        <main class="about-content">
+
+  <h2>Who We Are</h2>
+  <p>
+    GlobalWork Trading11 is an online platform designed
+    to connect people with job opportunities, freelance
+    work, marketplace services and digital opportunities
+    around the world.
+  </p>
+
+  <h2>Our Mission</h2>
+  <p>
+    Our mission is to make digital work opportunities
+    easier to discover, access and use.
+  </p>
+
+  <h2>What We Offer</h2>
+  <ul>
+    <li>Online job opportunities</li>
+    <li>Freelance work opportunities</li>
+    <li>Marketplace products and services</li>
+    <li>Micro-job opportunities</li>
+    <li>Professional digital services</li>
+  </ul>
+
+  <h2>How It Works</h2>
+  <ol>
+    <li>Create an account on GlobalWork Trading11.</li>
+    <li>Explore available jobs and opportunities.</li>
+    <li>Browse marketplace products and services.</li>
+    <li>Apply for suitable jobs or explore services.</li>
+    <li>Manage your activities through your account.</li>
+  </ol>
+
+  <h2>Why Choose GlobalWork Trading11?</h2>
+  <ul>
+    <li>Multiple digital opportunities in one platform.</li>
+    <li>Access to online jobs and freelance opportunities.</li>
+    <li>A marketplace for products and services.</li>
+    <li>Easy access through mobile devices and computers.</li>
+  </ul>
+
+  <h2>Our Vision</h2>
+  <p>
+    We aim to build a trusted global platform where
+    people can discover work opportunities, connect
+    with services and participate in the digital economy.
+  </p>
+
+  <h2>Join GlobalWork Trading11</h2>
+  <p>
+    Start exploring opportunities and become part
+    of our growing digital community.
+  </p>
+
+  <p>
+    <a href="/register">Create Your Account</a>
+    |
+    <a href="/jobs">Explore Jobs</a>
+    |
+    <a href="/marketplace">Visit Marketplace</a>
+  </p>
+
+  <h2>Contact Us</h2>
+  <p>
+    For questions and support, please visit our contact page.
+  </p>
+  <p>
+    <a href="/contact">Contact GlobalWork Trading11</a>
+  </p>
+
+</main>  <a href="/">Home</a>
           <a href="/jobs">Jobs</a>
           <a href="/marketplace">Marketplace</a>
           <a href="/micro-jobs">Micro Jobs</a>
           <a href="/services">Services</a>
         </nav>
 
-        <main class="about-content">
-          <h2>Who We Are</h2>
-          <p>
-            GlobalWork Trading11 is an online platform connecting
-            people with job opportunities, freelance work,
-            marketplace services and digital work opportunities.
-          </p>
-
-          <h2>Our Mission</h2>
-          <p>
-            Our mission is to make digital work opportunities
-            easier to discover and access.
-          </p>
-
-          <h2>What We Offer</h2>
-          <ul>
-            <li>Online job opportunities</li>
-            <li>Marketplace services</li>
-            <li>Micro-job opportunities</li>
-            <li>Professional digital services</li>
-          </ul>
-
-          <h2>Our Vision</h2>
-          <p>
-            We aim to build a platform where people can discover
-            useful work opportunities and connect with digital services.
-          </p>
-        </main>
+        
 
         <footer class="about-footer">
           <p>GlobalWork Trading11</p>
