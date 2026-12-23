@@ -2923,7 +2923,6 @@ def about():
     """)
 
 
-
 @app.route("/robots.txt")
 def robots_txt():
     content = """User-agent: *
@@ -2934,6 +2933,12 @@ Disallow: /my-payments
 Disallow: /payments
 Disallow: /premium
 Disallow: /logout
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
 
 Sitemap: https://globalwork-jimk78.onrender.com/sitemap.xml
 """
