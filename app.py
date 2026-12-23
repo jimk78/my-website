@@ -458,13 +458,16 @@ def admin_required(f):
         if not user:
             return redirect("/login")
 
+
         if user["role"] != "admin":
             return "Admin access only", 403
 
         return f(*args, **kwargs)
     return wrapper
 
-
+@app.route("/favicon.ico")
+def favicon():
+    return app.send_static_file("images/globalwork-logo.png")
 
 @app.route("/")
 def home():
