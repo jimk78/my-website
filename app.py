@@ -474,6 +474,8 @@ def home():
 <head>
  <meta name="google-site-verification" content="oTjJFf2wq7EQIHs6AzZNcD2AbJlC_J1qBhm24KkqjFY" />
 <meta charset="UTF-8">
+
+<link rel="icon" type="image/png" href="/static/images/globalwork-logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GlobalWork Trading11 | Work Globally. Earn Digitally.</title>
 <meta name="description" content="GlobalWork Trading11 connects people worldwide with online jobs, freelance opportunities, digital services, and digital work.">
