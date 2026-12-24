@@ -1989,7 +1989,10 @@ def micro_jobs():
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>GlobalWork | Micro Jobs</title>
+      <title>GlobalWork Trading11 | Micro Jobs</title>
+      <meta name="description" content="Discover simple online micro jobs and digital tasks on GlobalWork Trading11. Explore data entry, online research, surveys, transcription and more.">
+      <meta name="robots" content="index, follow">
+      <link rel="canonical" href="https://globalwork-jimk78.onrender.com/micro-jobs">
       <style>
         .micro-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
         .micro-card{background:#f7fafc;padding:22px;border:1px solid #dce5ea;border-radius:14px}
@@ -2044,7 +2047,10 @@ def services_list():
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1">
-      <title>GlobalWork | Browse Services</title>
+      <title>GlobalWork Trading11 | Browse Professional Services</title>
+      <meta name="description" content="Discover professional digital services on GlobalWork Trading11, including web development, design, GIS, writing, marketing and virtual assistance.">
+      <meta name="robots" content="index, follow">
+      <link rel="canonical" href="https://globalwork-jimk78.onrender.com/services">
     </head>
     <body>
       <h1>🛍️ Browse Professional Services</h1>
