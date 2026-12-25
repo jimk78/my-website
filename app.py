@@ -2950,21 +2950,35 @@ Sitemap: https://globalwork-jimk78.onrender.com/sitemap.xml
 """
     return app.response_class(content, mimetype="text/plain")
 
-
 @app.route("/sitemap.xml")
 def sitemap_xml():
     base = "https://globalwork-jimk78.onrender.com"
-    pages = ["/", "/about", "/jobs", "/marketplace", "/micro-jobs", "/services"]
-    urls = "".join(
-        f"<url><loc>{base}{page}</loc></url>" for page in pages
+
+    pages = [
+        "/",
+        "/about",
+        "/jobs",
+        "/marketplace",
+        "/micro-jobs",
+        "/services",
+    ]
+
+    urls = "\n".join(
+        f"  <url>\n    <loc>{base}{page}</loc>\n  </url>"
+        for page in pages
     )
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-        + urls +
-        '</urlset>'
+
+    xml = f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{urls}
+</urlset>
+"""
+
+    return app.response_class(
+        xml,
+        status=200,
+        mimetype="application/xml"
     )
-    return app.response_class(xml, mimetype="application/xml")
 
 
 # GLOBALWORK_CUSTOM_THEME: responsive visual design layer.
