@@ -11,7 +11,15 @@ from datetime import datetime, timedelta
 app = Flask(__name__)
 @app.route('/robots.txt')
 def robots():
-    return "User-agent: *\nAllow
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://onrender.com"
+    ), 200, {'Content-Type': 'text/plain'}
+
+
+
+
 app.secret_key = os.environ["SECRET_KEY"]
 app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 
