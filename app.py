@@ -2944,18 +2944,13 @@ def about():
 def robots_txt():
     content = """User-agent: *
 Allow: /
+
 Disallow: /admin
 Disallow: /dashboard
 Disallow: /my-payments
 Disallow: /payments
 Disallow: /premium
 Disallow: /logout
-
-User-agent: Googlebot
-Allow: /
-
-User-agent: Google-InspectionTool
-Allow: /
 
 Sitemap: https://globalwork-jimk78.onrender.com/sitemap.xml
 """
